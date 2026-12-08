@@ -220,11 +220,11 @@ tbody tr:hover{background:rgba(222,214,202,.35)}
 
 /* PROGRESS + TOP + MOBILE */
 .progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-d));z-index:60}
-.totop{position:fixed;right:28px;bottom:28px;width:58px;height:58px;border-radius:50%;background:var(--cof);color:var(--milk);display:grid;place-items:center;z-index:55;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(48,41,35,.6);cursor:pointer;border:0}
+.totop{position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;background:var(--cof);color:var(--milk);display:grid;place-items:center;z-index:55;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(48,41,35,.6);cursor:pointer;border:0}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
-.totop svg.pr{position:absolute;inset:-4px;width:66px;height:66px;transform:rotate(-90deg)}
+.totop svg.pr{position:absolute;inset:-4px;width:58px;height:58px;transform:rotate(-90deg)}
 .totop svg.pr circle{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset .2s linear}
-.totop .ar{font-size:20px;line-height:1;transition:transform .4s var(--ease)}
+.totop .ar{font-size:17px;line-height:1;transition:transform .4s var(--ease)}
 .totop:hover .ar{transform:translateY(-4px)}
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(48,41,35,.3);background:transparent;position:relative;cursor:pointer}
 .burger i{position:absolute;left:14px;right:14px;height:1px;background:var(--cof);transition:transform .4s var(--ease),opacity .3s}
@@ -358,9 +358,13 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 .c-photo img{width:100%;height:100%;object-fit:cover}
 .ghostlogo{position:absolute;right:-8vw;top:-6vw;width:44vw;color:rgba(48,41,35,.045);z-index:1;pointer-events:none}
 
-footer{background:var(--cof);color:var(--cream);padding:56px 0 40px;font-size:14px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.foot .logo{width:126px;color:var(--milk)}
+footer{background:var(--cof);color:var(--cream);padding:60px 0 44px;font-size:14px}
+footer .wrap{padding-right:0}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(177,152,112,.25)}
+.foot-links{display:flex;gap:34px;flex-wrap:wrap;font-size:14px;letter-spacing:.06em}
+.foot-links a{transition:color .3s}.foot-links a:hover{color:var(--gold)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:13px;opacity:.8}
+.foot-top .logo{width:126px;color:var(--milk)}
 .credit{opacity:.75;font-size:13px}
 .credit a{border-bottom:1px solid var(--gold);color:var(--milk)}
 
@@ -612,11 +616,15 @@ footer{background:var(--cof);color:var(--cream);padding:56px 0 40px;font-size:14
 <button class="totop" id="totop" aria-label="Наверх"><svg class="pr" viewBox="0 0 66 66"><circle cx="33" cy="33" r="32"/></svg><span class="ar">↑</span></button>
 <div class="mbar" id="mbar"><a class="btn" href="https://t.me/tetatet4828" target="_blank" rel="noopener">Записаться</a><a class="btn ghost" href="tel:+79856644828">Позвонить</a></div>
 <footer>
-  <div class="wrap foot">
-    <svg class="logo" viewBox="0 0 1080 585" aria-label="Tet-a-tet"><use href="#logo"/></svg>
-    <div>© 2026 Tet-a-tet · студия депиляции и электроэпиляции</div>
-    <div><a href="tel:+79856644828">+7 (985) 664-48-28</a> · <a href="https://t.me/tetatet4828" target="_blank" rel="noopener">Telegram</a> · <a href="https://yandex.ru/maps/org/tet_a_tet/173699401583/" target="_blank" rel="noopener">Яндекс Карты</a></div>
-    <div class="credit">Дизайн и разработка — <a href="https://reprintseva.pro/" target="_blank" rel="noopener">Юлия Репринцева</a></div>
+  <div class="wrap">
+    <div class="foot-top">
+      <svg class="logo" viewBox="0 0 1080 585" aria-label="Tet-a-tet"><use href="#logo"/></svg>
+      <nav class="foot-links"><a href="tel:+79856644828">+7 (985) 664-48-28</a><a href="https://t.me/tetatet4828" target="_blank" rel="noopener">Telegram</a><a href="https://yandex.ru/maps/org/tet_a_tet/173699401583/" target="_blank" rel="noopener">Яндекс Карты</a></nav>
+    </div>
+    <div class="foot-bot">
+      <div>© 2026 Tet-a-tet · студия депиляции и электроэпиляции</div>
+      <div class="credit">Дизайн и разработка — <a href="https://reprintseva.pro/" target="_blank" rel="noopener">Юлия Репринцева</a></div>
+    </div>
   </div>
 </footer>
 
@@ -646,7 +654,7 @@ footer{background:var(--cof);color:var(--cream);padding:56px 0 40px;font-size:14
   var links=[].slice.call(document.querySelectorAll('.nav ul a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   function onScroll(){var h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
     prog.style.width=(p*100)+'%'; circ.style.strokeDashoffset=201*(1-p);
-    tt.classList.toggle('show',scrollY>innerHeight*.8); mb.classList.toggle('show',scrollY>innerHeight*.6);
+    var nearEnd=scrollY+innerHeight>document.documentElement.scrollHeight-document.querySelector('footer').offsetHeight+40; tt.classList.toggle('show',scrollY>innerHeight*.8&&!nearEnd); mb.classList.toggle('show',scrollY>innerHeight*.6&&!nearEnd);
     var cur=-1; secs.forEach(function(sct,i){if(sct&&sct.getBoundingClientRect().top<innerHeight*.35)cur=i}); links.forEach(function(a,i){a.classList.toggle('act',i===cur)});}
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
