@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tet-a-tet — студия депиляции и электроэпиляции на Мичуринском проспекте</title>
+<meta name="description" content="Шугаринг, полимерный и классический воск, электроэпиляция, мужская депиляция. Москва, Мичуринский проспект, 9, корп. 4. Ежедневно 10:00–22:00.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F6F1E9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tet-a-tet — студия депиляции и электроэпиляции">
+<meta property="og:description" content="Шугаринг, воск и электроэпиляция на Мичуринском проспекте. Ежедневно 10:00–22:00.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:locale" content="ru_RU">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Tet-a-tet","description":"Студия депиляции и электроэпиляции","telephone":"+7 985 664-48-28","address":{"@type":"PostalAddress","streetAddress":"Мичуринский проспект, 9, корп. 4","addressLocality":"Москва","addressCountry":"RU"},"openingHours":"Mo-Su 10:00-22:00","priceRange":"500–5000 ₽","url":"https://yandex.ru/maps/org/tet_a_tet/173699401583/","geo":{"@type":"GeoCoordinates","latitude":55.700679,"longitude":37.508265}}</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --milk:#F6F1E9; --beige:#DED6CA; --sand:#D1C1A5; --gold:#B19870; --gold-d:#8A6D3F;
+  --cof:#302923; --cream:#E3D8C6; --ink2:#5A4D42; --line:rgba(48,41,35,.14);
+  --serif:'Playfair Display', Georgia, serif; --sans:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--milk);color:var(--cof);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-d);font-weight:500}
+.dark .kicker{color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.2vw,72px)}
+h2 em{font-style:italic;color:var(--gold-d)}
+.dark h2 em{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:18px 32px;border-radius:999px;background:var(--cof);color:var(--milk);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .5s var(--ease),background .4s,color .4s}
+.btn:hover{transform:translateY(-2px);background:#1c1814}
+.btn .arr{transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:var(--cof);border:1px solid rgba(48,41,35,.35)}
+.btn.ghost:hover{background:var(--cof);color:var(--milk)}
+.dark .btn{background:var(--milk);color:var(--cof)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+header{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;transition:background .5s,padding .5s,box-shadow .5s}
+header.solid{background:rgba(246,241,233,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav .logo{width:118px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--gold);transition:right .5s var(--ease)}
+.nav ul a:hover::after{right:0}
+.nav .btn{padding:12px 22px;font-size:12px}
+
+/* HERO */
+.hero{padding:150px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.hero .place{display:flex;gap:14px;align-items:center}
+.hero .place i{width:44px;height:1px;background:var(--gold)}
+.brand{font-family:var(--serif);white-space:nowrap;font-size:clamp(60px,8.2vw,124px);line-height:.92;letter-spacing:-.025em;margin:28px 0 18px}
+.what{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,38px);color:var(--gold-d);line-height:1.2}
+.hero .lead{font-size:18px;max-width:31em;margin:30px 0 40px;color:var(--ink2)}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:48px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.trust b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+.trust span{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.hero-pics{position:relative;margin:0 0 20px 24px}
+.hero-pics::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold);border-radius:6px;pointer-events:none}
+.hero-pics .main{position:relative}
+.hero-pics .main{border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+.hero-pics .main img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s var(--ease)}
+.loaded .hero-pics .main img{transform:scale(1)}
+.hero-pics .inset{position:relative;width:44%;margin:-11% 0 0 -9%;border-radius:6px;overflow:hidden;border:8px solid var(--milk);aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(48,41,35,.5)}
+.hero-pics .inset img{width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--cof);display:grid;place-items:center;z-index:2}
+.seal .ring{position:absolute;inset:0;animation:spin 28s linear infinite}
+.seal .mid{width:84px;color:var(--milk)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.marquee{background:var(--cof);color:var(--cream);overflow:hidden;padding:24px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:52px;animation:mq 40s linear infinite;font-family:var(--serif);font-size:32px;font-style:italic}
+.marquee span{display:inline-flex;align-items:center;gap:52px}
+.marquee span::after{content:"✦";font-style:normal;font-size:15px;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:130px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
+.sec-head p{max-width:27em;color:var(--ink2)}
+.sec-head h2{margin-top:18px}
+
+/* SERVICES + PRICES */
+.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:70px}
+.svc{background:#fff;border-radius:14px;padding:30px 24px 26px;display:flex;flex-direction:column;gap:14px;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 1px 0 var(--line)}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(48,41,35,.4)}
+.svc .n{font-family:var(--serif);font-style:italic;color:var(--gold-d);font-size:18px}
+.svc h3{font-size:25px;line-height:1.15}
+.svc p{font-size:14.5px;color:var(--ink2);line-height:1.55;flex:1}
+.svc .from{font-family:var(--serif);font-size:28px;border-top:1px solid var(--line);padding-top:14px}
+.svc .from small{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-right:6px}
+.prices{background:#fff;border-radius:18px;padding:44px 48px}
+.prices-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:24px}
+.prices-top h3{font-size:32px}
+.prices-top span{font-size:13px;color:var(--ink2)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dark .sec-head p{color:var(--cream)}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:16px}
+th{font-weight:500;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);text-align:right;padding:0 0 14px}
+th:first-child,td:first-child{text-align:left}
+td{padding:15px 0;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--serif);font-size:20px}
+td.na{color:#b9ad9e}
+tr{transition:background .3s}
+tbody tr:hover{background:rgba(222,214,202,.35)}
+
+/* STUDIO */
+.studio{background:var(--beige)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-bottom:64px}
+.why b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin:14px 0 8px}
+.why .ic{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:var(--gold-d)}
+.why p{color:var(--ink2);font-size:16px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gal figure{aspect-ratio:3/2}
+.gal figure{border-radius:6px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.gal figure:hover img{transform:scale(1.05)}
+
+
+/* ACCORDION */
+.accs{border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc-h{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:64px 1fr auto 56px;align-items:center;gap:20px;padding:30px 0;cursor:pointer}
+.acc-n{color:var(--gold);font-size:17px;transition:transform .6s var(--ease)}
+.acc.open .acc-n{transform:rotate(45deg)}
+.acc-t{font-family:var(--serif);font-size:clamp(30px,3.6vw,52px);line-height:1.05;transition:transform .6s var(--ease),color .4s}
+.acc-h:hover .acc-t{transform:translateX(12px)}
+.acc-p{font-family:var(--serif);font-size:26px;white-space:nowrap}
+.acc-p small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-right:8px}
+.plus{width:48px;height:48px;border:1px solid rgba(48,41,35,.3);border-radius:50%;position:relative;justify-self:end;transition:background .4s,border-color .4s,transform .6s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1px;background:var(--cof);transform:translate(-50%,-50%);transition:transform .5s var(--ease),background .4s}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc.open .plus{background:var(--cof);border-color:var(--cof);transform:rotate(180deg)}
+.acc.open .plus::before,.acc.open .plus::after{background:var(--milk)}
+.acc.open .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.acc.open .acc-b{grid-template-rows:1fr}
+.acc-in{overflow:hidden}
+.acc-grid{display:grid;grid-template-columns:64px .8fr 1.4fr 56px;grid-template-rows:auto 1fr;gap:18px 20px;padding:0 0 44px}
+.acc-card{grid-column:2;grid-row:1;width:100%;max-width:260px;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 30px 50px -32px rgba(48,41,35,.5)}
+.acc-grid .acc-card+p{grid-row:2;margin-top:6px}
+.acc-grid .plist{grid-row:1/3}
+.acc-grid p{grid-column:2;grid-row:1;color:var(--ink2);font-size:16px;max-width:24em}
+.plist{grid-column:3;list-style:none;columns:2;column-gap:48px}
+.plist li{display:flex;align-items:baseline;gap:10px;padding:9px 0;break-inside:avoid;font-size:15.5px}
+.plist i{flex:1;border-bottom:1px dotted rgba(48,41,35,.3);transform:translateY(-4px)}
+.plist b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* STUDIO */
+.st-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.st-text h2{font-size:clamp(40px,4.4vw,64px)}
+.st-one img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 40px 70px -45px rgba(48,41,35,.55)}
+.st-a{width:100%;aspect-ratio:3/4.2;object-fit:cover;border-radius:6px}
+.st-b{position:absolute;right:0;bottom:0;width:58%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:8px solid var(--beige);box-shadow:0 30px 60px -30px rgba(48,41,35,.5)}
+.st-text h2{margin:18px 0 24px}
+.st-lead{color:var(--ink2);max-width:28em;margin-bottom:34px}
+.st-list{list-style:none;counter-reset:x}
+.st-list li{counter-increment:x;position:relative;padding:22px 0 22px 44px;border-top:1px solid rgba(48,41,35,.16);color:var(--ink2);font-size:16px}
+.st-list li::before{content:"✦";position:absolute;left:4px;top:25px;font-size:16px;color:var(--gold)}
+.st-list b{display:block;font-family:var(--serif);font-weight:400;font-size:25px;color:var(--cof);margin-bottom:2px}
+
+/* OFFERS */
+.offers{background:var(--cof);color:var(--milk)}
+.off-row{display:grid;grid-template-columns:repeat(2,1fr)}
+.off{padding:10px 44px 10px;border-left:1px solid rgba(177,152,112,.35);position:relative;transition:transform .6s var(--ease)}
+.off:first-child{border-left:0;padding-left:0}
+.off:hover{transform:translateY(-6px)}
+.off-n{display:block;font-family:var(--serif);font-style:italic;font-size:64px;line-height:1;color:var(--gold);margin-bottom:26px}
+.off .k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.off h3{font-size:34px;margin:12px 0 14px;color:var(--milk)}
+.off p{color:var(--cream);font-size:15.5px;max-width:22em}
+
+/* REVIEWS SLIDER */
+.reviews{padding-bottom:110px}
+.rv-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px;border-bottom:1px solid var(--line);padding-bottom:30px}
+.rv-big{display:flex;align-items:baseline;gap:22px}
+.rv-big span{font-family:var(--serif);font-size:clamp(90px,11vw,170px);line-height:.85}
+.rv-big em{font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);color:var(--gold-d)}
+.slider{position:relative;padding-left:120px}
+.q-mark{position:absolute;left:0;top:-30px;font-family:var(--serif);font-size:200px;line-height:1;color:var(--sand)}
+.slides{display:grid}
+.sl{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);pointer-events:none}
+.sl.on{opacity:1;transform:none;pointer-events:auto}
+.sl blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,42px);line-height:1.3;max-width:24em}
+.sl figcaption{margin-top:28px;font-weight:500;font-size:15px}
+.sl figcaption span{display:block;font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin-top:4px}
+.sl-nav{display:flex;align-items:center;gap:18px;margin-top:44px}
+.arw{all:unset;cursor:pointer;width:54px;height:54px;border-radius:50%;border:1px solid rgba(48,41,35,.3);display:grid;place-items:center;font-size:18px;transition:background .4s,color .4s}
+.arw:hover{background:var(--cof);color:var(--milk)}
+.dots{display:flex;gap:10px;margin:0 8px}
+.dot{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:rgba(48,41,35,.2);transition:width .5s var(--ease),background .4s}
+.dot.on{width:34px;border-radius:5px;background:var(--gold-d)}
+.all{margin-left:auto;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:4px}
+
+
+/* STORIES STRIP */
+.journal{padding-bottom:110px;overflow:hidden}
+.jr-ctrl{display:flex;gap:12px}
+.strip{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(4vw,calc((100vw - 1240px)/2));-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;padding:10px 0 30px}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.track2{display:flex;gap:22px;padding:0 max(4vw,calc((100vw - 1240px)/2))}
+.sc{flex:0 0 auto;width:clamp(220px,19vw,280px);scroll-snap-align:start;transition:transform .6s var(--ease)}
+.sc img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 30px 50px -30px rgba(48,41,35,.45);pointer-events:none;user-select:none}
+.sc figcaption{margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.sc:hover{transform:translateY(-8px)}
+
+
+/* PROGRESS + TOP + MOBILE */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-d));z-index:60}
+.totop{position:fixed;right:28px;bottom:28px;width:58px;height:58px;border-radius:50%;background:var(--cof);color:var(--milk);display:grid;place-items:center;z-index:55;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(48,41,35,.6);cursor:pointer;border:0}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg.pr{position:absolute;inset:-4px;width:66px;height:66px;transform:rotate(-90deg)}
+.totop svg.pr circle{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset .2s linear}
+.totop .ar{font-size:20px;line-height:1;transition:transform .4s var(--ease)}
+.totop:hover .ar{transform:translateY(-4px)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(48,41,35,.3);background:transparent;position:relative;cursor:pointer}
+.burger i{position:absolute;left:14px;right:14px;height:1px;background:var(--cof);transition:transform .4s var(--ease),opacity .3s}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:28px}
+body.menu .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.menu .burger i:nth-child(2){opacity:0}
+body.menu .burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;background:var(--milk);z-index:45;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:6px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+body.menu .mmenu{opacity:1;pointer-events:auto}
+.mmenu a{font-family:var(--serif);font-size:38px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mmenu .mm-foot{margin-top:30px;font-size:15px;color:var(--ink2)}
+.mbar{display:none}
+body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
+.nav ul a.act{color:var(--gold-d)}
+.nav ul a.act::after{right:0}
+.route-link{display:inline-block;margin-top:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+
+.st-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st-g img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.st-g .g1{grid-column:1/3;aspect-ratio:3/2;object-position:65% 70%}
+.st-g .g2,.st-g .g3{aspect-ratio:1}
+.tools{margin-top:110px}
+.tools-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;border-bottom:1px solid rgba(48,41,35,.16);padding-bottom:22px}
+.tools-head h3{font-size:clamp(28px,3vw,42px)}
+.tools-head h3 em{font-style:italic;color:var(--gold-d)}
+.tools-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tools-row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.tools-row figcaption{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+@media (max-width:980px){.tools{margin-top:70px}.tools-head{flex-direction:column;align-items:start}.tools-row{grid-template-columns:1fr}}
+
+
+/* RHYTHM: dark sections */
+.dark{background:var(--cof);color:var(--milk)}
+.dark p,.dark .sec-head p{color:var(--cream)}
+.dark .arw{border-color:rgba(246,241,233,.3);color:var(--milk)}
+.dark .arw:hover{background:var(--milk);color:var(--cof)}
+.journal.dark .sc figcaption{color:var(--cream)}
+.journal.dark .sc img{box-shadow:0 30px 50px -30px rgba(0,0,0,.7)}
+.reviews.dark .rv-head{border-bottom-color:rgba(177,152,112,.3)}
+.reviews.dark .rv-big em{color:var(--gold)}
+.reviews.dark .q-mark{color:rgba(177,152,112,.35)}
+.reviews.dark .sl figcaption span{color:var(--gold)}
+.reviews.dark .dot{background:rgba(246,241,233,.25)}
+.reviews.dark .dot.on{background:var(--gold)}
+.reviews.dark .all{color:var(--milk)}
+/* CTA */
+.cta{padding:110px 0}
+.cta-in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:60px}
+.cta-logo{width:150px;color:var(--gold);margin-bottom:46px}
+.cta h2{font-size:clamp(56px,7.4vw,112px);line-height:1;color:var(--milk)}
+.cta h2 em{color:var(--gold)}
+.cta-side{display:flex;flex-direction:column;align-items:center;gap:34px}
+.cta-seal{position:relative;width:300px;height:300px}
+.cta-seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.cta-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.cta-mid b{font-weight:500;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.cta-mid span{max-width:130px;line-height:1.7;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.btn.line{background:transparent;border:1px solid var(--gold);color:var(--milk)}
+.btn.line:hover{background:var(--gold);color:var(--cof)}
+/* OFFER BANNERS */
+.ob-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ob{position:relative;overflow:hidden;background:var(--sand);border-radius:8px;min-height:340px;padding:46px 44px;display:flex}
+.ob.dk{background:var(--cof);color:var(--milk)}
+.ob-t{position:relative;z-index:2;max-width:56%}
+.ob .k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-d)}
+.ob.dk .k{color:var(--gold)}
+.ob h3{font-size:clamp(34px,3.4vw,50px);line-height:1.05;margin:16px 0 18px}
+.ob h3 em{font-style:italic;color:var(--gold)}
+.ob p{font-size:15px;color:#4A3F36;line-height:1.55}
+.ob.dk p{color:var(--cream)}
+.ob-seal{position:absolute;right:-70px;top:50%;width:330px;height:330px;transform:translateY(-50%)}
+.ob-seal svg{width:100%;height:100%;animation:spin 50s linear infinite}
+@media (max-width:980px){
+  .cta-in{grid-template-columns:1fr;gap:30px}.cta-side{align-items:flex-start}.cta-seal{width:220px;height:220px}.cta-logo{margin-bottom:28px}
+  .ob-row{grid-template-columns:1fr}.ob{min-height:300px;padding:34px 28px}.ob-t{max-width:62%}.ob-seal{width:250px;height:250px;right:-90px}
+}
+
+
+.tip{flex:0 0 auto;width:clamp(270px,24vw,340px);scroll-snap-align:start;background:rgba(246,241,233,.05);border:1px solid rgba(177,152,112,.25);border-radius:10px;overflow:hidden;transition:transform .6s var(--ease),border-color .5s}
+.tip:hover{transform:translateY(-6px);border-color:var(--gold)}
+.tip img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none;user-select:none}
+.tip-t{padding:24px 24px 28px}
+.tip .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.tip h3{font-size:26px;color:var(--milk);margin:10px 0 10px}
+.tip p{font-size:15px;line-height:1.55;color:var(--cream)}
+
+/* VISIT */
+.visit-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:70px 1fr;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-d)}
+.steps h3{font-size:25px;margin-bottom:4px}
+.steps p{color:var(--ink2);font-size:16px}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:#fff;border-radius:16px;padding:40px 34px 32px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;box-shadow:0 30px 60px -45px rgba(48,41,35,.45)}
+.rev::before{content:"“";position:absolute;top:-4px;right:24px;font-family:var(--serif);font-size:110px;line-height:1;color:var(--sand)}
+.rev blockquote{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;position:relative}
+.rev figcaption{font-size:14px;font-weight:500;border-top:1px solid var(--line);padding-top:16px}
+.rev figcaption span{display:block;font-weight:400;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-top:4px}
+
+/* MASTER */
+.master{background:var(--beige)}
+.master-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:center}
+.m-photo{position:relative}
+.m-photo::before{content:"";position:absolute;inset:-20px 20px 20px -20px;border:1px solid var(--gold);border-radius:6px}
+.m-photo img{position:relative;border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
+.m-photo img{box-shadow:inset 0 0 0 1px rgba(48,41,35,.12),0 34px 60px -38px rgba(48,41,35,.55);outline:1px solid rgba(48,41,35,.1);outline-offset:-1px}
+.master p{color:var(--ink2);margin-bottom:16px;max-width:34em}
+.master h2{margin:18px 0 30px}
+.quote{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.4;border-left:1px solid var(--gold);padding-left:26px;margin:34px 0 22px}
+.m-foot{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:6px}
+.m-card{width:170px;aspect-ratio:1;border-radius:10px;box-shadow:0 24px 40px -26px rgba(48,41,35,.5)}
+.sign{font-family:var(--serif);font-size:21px}
+.sign small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-top:4px}
+
+/* CONTACTS */
+.contact{position:relative;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:stretch;position:relative;z-index:2}
+.contact h2{font-size:clamp(46px,5.6vw,84px)}
+.info{margin:40px 0;display:grid;gap:18px}
+.info div{display:grid;grid-template-columns:140px 1fr;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.info span{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);padding-top:5px}
+.info b{font-weight:400;font-size:19px}
+.c-wrap{position:relative;margin:0 22px 22px 0;align-self:center}
+.c-wrap::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold);border-radius:6px;pointer-events:none}
+.c-photo{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3.4}
+.c-photo img{width:100%;height:100%;object-fit:cover}
+.ghostlogo{position:absolute;right:-8vw;top:-6vw;width:44vw;color:rgba(48,41,35,.045);z-index:1;pointer-events:none}
+
+footer{background:var(--cof);color:var(--cream);padding:56px 0 40px;font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.foot .logo{width:126px;color:var(--milk)}
+.credit{opacity:.75;font-size:13px}
+.credit a{border-bottom:1px solid var(--gold);color:var(--milk)}
+
+@media (max-width:1100px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:980px){
+  .nav ul{display:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:10px;transform:translateY(120%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{flex:1;justify-content:center;padding:16px 10px;font-size:12px;box-shadow:0 20px 40px -20px rgba(48,41,35,.6)}
+  .mbar a.ghost{background:var(--milk)}
+  .totop{bottom:86px;right:16px;width:50px;height:50px}
+  .totop svg.pr{width:58px;height:58px}
+  footer{padding-bottom:100px}
+  .acc-h{grid-template-columns:40px 1fr 44px;gap:12px;padding:22px 0}
+  .acc-p{grid-column:2;grid-row:2;font-size:20px}
+  .plus{grid-column:3;grid-row:1/3;width:40px;height:40px}
+  .acc-grid{grid-template-columns:1fr;padding:0 0 28px}
+  .acc-grid p,.plist,.acc-card{grid-column:1;grid-row:auto}
+  .acc-grid .plist{grid-row:auto}
+  .acc-card{max-width:220px}
+  .plist{columns:1}
+  .st-grid{grid-template-columns:1fr}
+  .off-row{grid-template-columns:1fr;gap:36px}
+  .off{border-left:0;padding:0 0 30px;border-bottom:1px solid rgba(177,152,112,.3)}
+  .rv-head{flex-direction:column;align-items:start}
+  .rv-big{flex-direction:column;gap:6px}
+  .slider{padding-left:0;padding-top:60px}
+  .q-mark{top:-40px;font-size:140px}
+  .all{margin-left:0;flex-basis:100%;margin-top:8px}
+  .sl-nav{flex-wrap:wrap}
+  .hero-grid,.visit-grid,.master-grid,.contact-grid{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .hero-pics{margin:20px 14px 24px 0}
+  .hero-pics::before{inset:14px -14px -14px 14px}
+  .seal{right:0;top:-30px;width:120px;height:120px}
+  .seal .mid{width:66px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .why,.off-grid,.rev-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  section{padding:84px 0}
+  .sec-head{flex-direction:column;align-items:start}
+  .prices{padding:28px 20px}
+  .info div{grid-template-columns:1fr;gap:4px}
+  .c-wrap{margin:20px 14px 14px 0}
+  .c-wrap::before{inset:14px -14px -14px 14px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .svc-grid{grid-template-columns:1fr}
+  .trust{gap:24px}
+  .trust b{font-size:32px}
+  table{font-size:14px}
+  td:first-child{font-size:16px}
+  th{font-size:10px;letter-spacing:.1em}
+  .marquee .track{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1080 585"><path transform="translate(0 288) scale(1 1.14) translate(0 -288)" d="M124.45840576111249 152.21343431835115Q112.55438291532158 152.21343431835115 102.9706357089645 153.27269058852744Q93.3868885026074 154.33194685870376 86.42606158430593 155.54252545319096Q78.35553762105786 157.0557486963 72.0 158.8716165880308L74.92556493667743 142.52880556245344Q76.13614353116463 142.62968711199406 78.55730072013907 142.73056866153465Q80.97845790911349 142.83145021107524 83.95446362056121 142.93233176061585Q86.93046933200894 143.03321331015644 90.20911969207847 143.08365408492676Q93.487770052148 143.13409485969706 96.41333498882543 143.18453563446735Q99.33889992550286 143.23497640923765 101.60873479016638 143.28541718400794Q103.8785696548299 143.33585795877826 104.8873851502359 143.33585795877826H162.49074993791905Q163.49956543332505 143.33585795877826 165.76940029798857 143.28541718400794Q168.0392351626521 143.23497640923765 170.96480009932952 143.18453563446735Q173.89036503600695 143.13409485969706 177.16901539607647 143.08365408492676Q180.44766575614602 143.03321331015644 183.42367146759375 142.93233176061585Q186.39967717904148 142.83145021107524 188.82083436801588 142.73056866153465Q191.2419915569903 142.62968711199406 192.45257015147752 142.52880556245344L195.37813508815495 158.8716165880308Q188.92171591755647 157.0557486963 180.85119195430843 155.54252545319096Q173.89036503600695 154.33194685870376 164.30661782964987 153.27269058852744Q154.72287062329278 152.21343431835115 142.81884777750184 152.21343431835115V248.55531412962503Q142.81884777750184 257.1302458405761 143.07105165135334 263.5362242364042Q143.32325552520487 269.9422026322324 143.676340948597 274.5827539111001Q144.02942637198908 279.22330518996773 144.58427489446237 282.35063322572637Q145.13912341693566 285.47796126148495 145.7444127141793 287.5964738018376V288.0H121.63372237397567V287.5964738018376Q122.23901167121926 285.47796126148495 122.74341941892227 282.35063322572637Q123.24782716662529 279.22330518996773 123.65135336478768 274.5827539111001Q124.05487956295008 269.9422026322324 124.25664266203128 263.5362242364042Q124.45840576111249 257.1302458405761 124.45840576111249 248.55531412962503Z M254.0427737770052 289.8158678917308Q242.8449217779985 289.8158678917308 233.0594114725602 286.28501365780977Q223.27390116712192 282.7541594238887 216.01042960019868 275.9446548298982Q208.7469580332754 269.13515023590764 204.56037372734045 259.0974360566178Q200.37378942140552 249.05972187732803 200.37378942140552 236.1468835361311Q200.37378942140552 224.74726843804322 204.20728830394836 215.01219890737522Q208.0407871864912 205.27712937670722 214.79985100571145 198.11453935932457Q221.55891482493172 190.95194934194188 230.5878135088155 186.91668736031784Q239.61671219269928 182.88142537869382 250.10839334492178 182.88142537869382Q260.49919294760366 182.88142537869382 269.3767693071766 186.46272038738516Q278.25434566674943 190.04401539607647 284.7612056121182 196.85351999006704Q291.268065557487 203.6630245840576 295.0511236652595 213.7007387633474Q298.834181773032 223.7384529426372 299.13682642165384 236.5504097342935Q287.73721132356593 236.34864663521233 276.337596225478 236.24776508567172Q264.9379811273901 236.1468835361311 252.6304320834368 236.1468835361311Q243.85373727340453 236.1468835361311 235.53100943630494 236.24776508567172Q227.20828159920538 236.34864663521233 220.55009932952572 236.5504097342935Q221.1553886267693 247.042090886516 223.82874968959524 255.51614104792648Q226.50211075242117 263.99019120933696 231.19310280605913 269.99264340700273Q235.88409485969706 275.9950956046685 242.59271790414704 279.22330518996773Q249.301340948597 282.45151477526696 257.77539111000743 282.45151477526696Q263.6265209833623 282.45151477526696 268.82192078470325 281.0896138564689Q274.0173205860442 279.72771293767073 278.25434566674943 277.30655574869627Q282.49137074745465 274.88539855972186 285.82046188229447 271.6067481996523Q289.14955301713434 268.3280978395828 291.46982865656815 264.49459895703995L292.6804072510554 265.0998882542836L285.21517258505094 283.05680407251054Q279.7675689098585 285.88148745964736 272.2014526943134 287.8486776756891Q264.6353364787683 289.8158678917308 254.0427737770052 289.8158678917308ZM240.6255276881053 228.27812267196424Q250.7136826421654 228.27812267196424 260.8522783709958 228.22768189719395Q270.99087409982616 228.17724112242365 279.2631611621555 227.87459647380183Q278.35522721629 219.09790166376956 275.833188477775 212.1370747454681Q273.31114973926003 205.17624782716663 269.3767693071766 200.3339334492178Q265.4423888750931 195.49161907126893 260.0956667494413 192.86869878321332Q254.74894462378944 190.2457784951577 248.29252545319096 190.2457784951577Q242.44139557983613 190.2457784951577 237.54864042711696 192.81825800844302Q232.6558852743978 195.39073752172834 229.02414949093617 200.23305189967718Q225.39241370747456 205.07536627762602 223.17301961758133 212.0866339706978Q220.9536255276881 219.09790166376956 220.55009932952572 228.07635957288304Q225.08976905885274 228.27812267196424 230.1338465358828 228.27812267196424Q235.17792401291285 228.27812267196424 240.6255276881053 228.27812267196424Z M355.2794263719891 282.04798857710455Q358.3058728582071 282.04798857710455 361.28187856965485 280.9382915321579Q364.2578842811026 279.8285944872113 367.0321268934691 277.9118450459399Q369.8063695058356 275.9950956046685 372.37884901912093 273.5234976409238Q374.95132853240625 271.05189967717905 377.1707226222995 268.3280978395828L378.1795381177055 268.8325055872858L371.62223739756644 285.0744350633226Q370.4116588030792 285.6797243605662 368.6462316861187 286.5372175316613Q366.8808045691582 287.3947107027564 364.4092066054135 288.1513223243109Q361.93760864166876 288.9079339458654 358.6085175068289 289.4627824683387Q355.2794263719891 290.017630990812 350.73975664266203 290.017630990812Q337.22162900422154 290.017630990812 329.70595356344677 282.7037186491184Q322.190278122672 275.38980630742486 322.190278122672 259.8540476781723V192.56605413459152L305.242177799851 193.1713434318351V184.29376707226223Q308.36950583560963 184.49553017134343 312.70741246585544 184.59641172088402Q317.0453190961013 184.69729327042464 322.190278122672 184.69729327042464Q322.08939657313135 177.53470325304198 321.83719269927985 172.03665880307923Q321.58498882542835 166.5386143531165 321.23190340203627 162.45291159672215Q320.8788179786442 158.3672088403278 320.3744102309412 155.542525453191Q319.8700024832382 152.71784206605415 319.3655947355351 150.8010926247827V150.39756642662033H342.669232679414V150.8010926247827Q342.06394338217035 152.71784206605415 341.55953563446735 155.542525453191Q341.05512788676435 158.3672088403278 340.7020424633722 162.40247082195185Q340.3489570399801 166.43773280357587 340.0967531661286 171.93577725353862Q339.8445492922771 177.43382170350137 339.74366774273653 184.69729327042464Q346.0992053637944 184.59641172088402 352.20253911100076 184.4450893965731Q358.3058728582071 184.29376707226223 363.29950956046684 184.04156319841073Q368.2931462627266 183.78935932455923 371.77355972187735 183.53715545070773Q375.2539731810281 183.28495157685623 376.36367022597466 183.08318847777502L374.5478023342439 193.37310653091632Q369.4028433076732 193.2722249813757 363.7534765333996 193.07046188229452Q358.9111621554507 192.86869878321332 352.65650608393344 192.7678172336727Q346.4018500124162 192.6669356841321 339.74366774273653 192.56605413459152V261.97256021852496Q339.74366774273653 268.22721629004224 341.1055686615347 272.11115594735537Q342.46746958033276 275.9950956046685 344.63642289545567 278.21448969456173Q346.80537621057863 280.4338837844549 349.5796188229451 281.2409361807797Q352.35386143531167 282.04798857710455 355.2794263719891 282.04798857710455Z M388.7236776756891 241.89713185994538V227.47107027563942H456.91960516513535V241.89713185994538Z M470.59107275887754 258.23994288552274Q470.59107275887754 250.27030047181523 473.8697231189471 244.41917059846037Q477.14837347901664 238.56804072510553 482.5959771542091 234.4318971939409Q488.04358082940155 230.29575366277626 495.004407747703 227.72327414949092Q501.96523466600445 225.1507946362056 509.4304693320089 223.6880121678669Q516.8957039980133 222.2252296995282 524.1591755649366 221.67038117705488Q531.4226471318599 221.11553265458156 537.475540104296 221.01465110504097V215.86969207847034Q537.475540104296 209.21150980879065 535.7605537621057 204.3691954308418Q534.0455674199155 199.52688105289297 530.9182393841569 196.34911224236404Q527.7909113483983 193.1713434318351 523.4025639433821 191.6076794139558Q519.014216538366 190.04401539607647 513.7683759622548 190.04401539607647Q510.13664017879313 190.04401539607647 506.6057859448721 190.6493046933201Q503.0749317109511 191.2545939905637 499.29187360317854 192.6669356841321Q495.508815495406 194.07927737770052 491.32223118947104 196.50043456667495Q487.13564688353614 198.9215917556494 482.2933325055873 202.6542090886516L481.2845170101813 202.048919791408L488.14446237894214 187.82462130618325Q491.47355351378195 186.31139806307425 494.7017630990812 185.35302334243855Q497.9299726843804 184.39464862180284 501.2590638192203 183.78935932455923Q504.5881549540601 183.1840700273156 508.0685684132108 182.9318661534641Q511.54898187236154 182.67966227961261 515.3824807549043 182.67966227961261Q525.9750434566674 182.67966227961261 533.4907188974422 185.25214179289793Q541.006394338217 187.82462130618325 545.7982679413956 192.31385026074Q550.5901415445741 196.80307921529675 552.8095356344672 202.8055314129625Q555.0289297243605 208.80798361062824 555.0289297243605 215.66792897938913V248.55531412962503Q555.0289297243605 257.1302458405761 555.281133598212 263.5362242364042Q555.5333374720635 269.9422026322324 555.8864228954557 274.5827539111001Q556.2395083188478 279.22330518996773 556.7943568413211 282.35063322572637Q557.3492053637943 285.47796126148495 557.954494661038 287.5964738018376V288.0H535.6596722125652V287.5964738018376Q536.1640799602682 285.982369009188 536.4162838341197 283.964738018376Q536.6684877079712 281.94710702756396 536.8702508070523 279.12242364042714Q534.7517382666997 280.93829153215796 531.8766141047927 282.85504097342937Q529.0014899428855 284.7717904147008 525.3193133846536 286.3354544325801Q521.6371368264216 287.8991184504594 517.1479078718648 288.85749317109514Q512.6586789173082 289.8158678917308 507.3119567916563 289.8158678917308Q489.7585671715917 289.8158678917308 480.17481996523463 281.59402160417187Q470.59107275887754 273.37217531661287 470.59107275887754 258.23994288552274ZM537.475540104296 228.88341196920786Q528.2953190961014 228.98429351874844 519.8212689346908 229.94266823938415Q511.34721877328036 230.90104296001988 504.8403588279116 233.9274894462379Q498.3334988825428 236.95393593245592 494.4495592252297 242.55286193195928Q490.56561956791654 248.15178793146262 490.56561956791654 257.4328904891979Q490.56561956791654 269.3369133349888 496.517630990812 275.5915694065061Q502.46964241370745 281.84622547802337 512.96132356593 281.84622547802337Q517.8036379438788 281.84622547802337 521.7884591507325 280.48432455922523Q525.7732803575863 279.12242364042714 528.8501676185746 277.05435187484477Q531.9270548795629 274.98628010926245 534.0455674199155 272.5146821455178Q536.1640799602682 270.04308418177305 537.2737770052148 267.72280854233924Q537.475540104296 263.88930965979637 537.475540104296 259.1983176061584Q537.475540104296 254.50732555252048 537.475540104296 248.55531412962503Z M576.1656319841072 241.89713185994538V227.47107027563942H644.3615594735535V241.89713185994538Z M702.6226719642412 282.04798857710455Q705.6491184504592 282.04798857710455 708.625124161907 280.9382915321579Q711.6011298733547 279.8285944872113 714.3753724857213 277.9118450459399Q717.1496150980878 275.9950956046685 719.7220946113731 273.5234976409238Q722.2945741246584 271.05189967717905 724.5139682145517 268.3280978395828L725.5227837099577 268.8325055872858L718.9654829898186 285.0744350633226Q717.7549043953314 285.6797243605662 715.9894772783709 286.5372175316613Q714.2240501614103 287.3947107027564 711.7524521976657 288.1513223243109Q709.2808542339209 288.9079339458654 705.9517630990811 289.4627824683387Q702.6226719642412 290.017630990812 698.0830022349143 290.017630990812Q684.5648745964737 290.017630990812 677.049199155699 282.7037186491184Q669.5335237149242 275.38980630742486 669.5335237149242 259.8540476781723V192.56605413459152L652.5854233921032 193.1713434318351V184.29376707226223Q655.7127514278618 184.49553017134343 660.0506580581077 184.59641172088402Q664.3885646883535 184.69729327042464 669.5335237149242 184.69729327042464Q669.4326421653835 177.53470325304198 669.180438291532 172.03665880307923Q668.9282344176805 166.5386143531165 668.5751489942884 162.45291159672215Q668.2220635708964 158.3672088403278 667.7176558231934 155.542525453191Q667.2132480754904 152.71784206605415 666.7088403277874 150.8010926247827V150.39756642662033H690.0124782716662V150.8010926247827Q689.4071889744225 152.71784206605415 688.9027812267195 155.542525453191Q688.3983734790165 158.3672088403278 688.0452880556245 162.40247082195185Q687.6922026322324 166.43773280357587 687.4399987583809 171.93577725353862Q687.1877948845294 177.43382170350137 687.0869133349887 184.69729327042464Q693.4424509560465 184.59641172088402 699.5457847032528 184.4450893965731Q705.6491184504592 184.29376707226223 710.642755152719 184.04156319841073Q715.6363918549788 183.78935932455923 719.1168053141296 183.53715545070773Q722.5972187732802 183.28495157685623 723.7069158182269 183.08318847777502L721.8910479264961 193.37310653091632Q716.7460888999253 193.2722249813757 711.0967221256517 193.07046188229452Q706.2544077477029 192.86869878321332 699.9997516761856 192.7678172336727Q693.7450956046683 192.6669356841321 687.0869133349887 192.56605413459152V261.97256021852496Q687.0869133349887 268.22721629004224 688.4488142537868 272.11115594735537Q689.8107151725849 275.9950956046685 691.9796684877078 278.21448969456173Q694.1486218028308 280.4338837844549 696.9228644151973 281.2409361807797Q699.6971070275638 282.04798857710455 702.6226719642412 282.04798857710455Z M788.5253290290539 289.8158678917308Q777.3274770300471 289.8158678917308 767.5419667246088 286.28501365780977Q757.7564564191705 282.7541594238887 750.4929848522472 275.9446548298982Q743.229513285324 269.13515023590764 739.042928979389 259.0974360566178Q734.8563446734541 249.05972187732803 734.8563446734541 236.1468835361311Q734.8563446734541 224.74726843804322 738.689843555997 215.01219890737522Q742.5233424385398 205.27712937670722 749.28240625776 198.11453935932457Q756.0414700769803 190.95194934194188 765.0703687608641 186.91668736031784Q774.0992674447479 182.88142537869382 784.5909485969704 182.88142537869382Q794.9817481996523 182.88142537869382 803.8593245592251 186.46272038738516Q812.736900918798 190.04401539607647 819.2437608641668 196.85351999006704Q825.7506208095356 203.6630245840576 829.5336789173082 213.7007387633474Q833.3167370250807 223.7384529426372 833.6193816737025 236.5504097342935Q822.2197665756146 236.34864663521233 810.8201514775267 236.24776508567172Q799.4205363794388 236.1468835361311 787.1129873354854 236.1468835361311Q778.3362925254531 236.1468835361311 770.0135646883535 236.24776508567172Q761.690836851254 236.34864663521233 755.0326545815743 236.5504097342935Q755.637943878818 247.042090886516 758.3113049416438 255.51614104792648Q760.9846660044698 263.99019120933696 765.6756580581077 269.99264340700273Q770.3666501117457 275.9950956046685 777.0752731561956 279.22330518996773Q783.7838962006456 282.45151477526696 792.257946362056 282.45151477526696Q798.109076235411 282.45151477526696 803.3044760367518 281.0896138564689Q808.4998758380927 279.72771293767073 812.736900918798 277.30655574869627Q816.9739259995033 274.88539855972186 820.3030171343431 271.6067481996523Q823.6321082691829 268.3280978395828 825.9523839086168 264.49459895703995L827.1629625031039 265.0998882542836L819.6977278370995 283.05680407251054Q814.250124161907 285.88148745964736 806.684007946362 287.8486776756891Q799.117891730817 289.8158678917308 788.5253290290539 289.8158678917308ZM775.1080829401538 228.27812267196424Q785.1962378942139 228.27812267196424 795.3348336230443 228.22768189719395Q805.4734293518748 228.17724112242365 813.745716414204 227.87459647380183Q812.8377824683387 219.09790166376956 810.3157437298237 212.1370747454681Q807.7937049913086 205.17624782716663 803.8593245592251 200.3339334492178Q799.9249441271418 195.49161907126893 794.5782220014898 192.86869878321332Q789.231499875838 190.2457784951577 782.7750807052396 190.2457784951577Q776.9239508318847 190.2457784951577 772.0311956791655 192.81825800844302Q767.1384405264464 195.39073752172834 763.5067047429848 200.23305189967718Q759.8749689595231 205.07536627762602 757.6555748696298 212.0866339706978Q755.4361807797367 219.09790166376956 755.0326545815743 228.07635957288304Q759.5723243109013 228.27812267196424 764.6164017879314 228.27812267196424Q769.6604792649614 228.27812267196424 775.1080829401538 228.27812267196424Z M889.7619816240376 282.04798857710455Q892.7884281102556 282.04798857710455 895.7644338217033 280.9382915321579Q898.7404395331511 279.8285944872113 901.5146821455176 277.9118450459399Q904.2889247578842 275.9950956046685 906.8614042711695 273.5234976409238Q909.4338837844548 271.05189967717905 911.6532778743481 268.3280978395828L912.6620933697541 268.8325055872858L906.104792649615 285.0744350633226Q904.8942140551278 285.6797243605662 903.1287869381672 286.5372175316613Q901.3633598212067 287.3947107027564 898.8917618574619 288.1513223243109Q896.4201638937172 288.9079339458654 893.0910727588774 289.4627824683387Q889.7619816240376 290.017630990812 885.2223118947106 290.017630990812Q871.7041842562701 290.017630990812 864.1885088154953 282.7037186491184Q856.6728333747205 275.38980630742486 856.6728333747205 259.8540476781723V192.56605413459152L839.7247330518995 193.1713434318351V184.29376707226223Q842.8520610876582 184.49553017134343 847.189967717904 184.59641172088402Q851.5278743481499 184.69729327042464 856.6728333747205 184.69729327042464Q856.5719518251799 177.53470325304198 856.3197479513284 172.03665880307923Q856.0675440774769 166.5386143531165 855.7144586540849 162.45291159672215Q855.3613732306927 158.3672088403278 854.8569654829897 155.542525453191Q854.3525577352867 152.71784206605415 853.8481499875837 150.8010926247827V150.39756642662033H877.1517879314625V150.8010926247827Q876.5464986342189 152.71784206605415 876.0420908865159 155.542525453191Q875.5376831388129 158.3672088403278 875.1845977154208 162.40247082195185Q874.8315122920287 166.43773280357587 874.5793084181772 171.93577725353862Q874.3271045443257 177.43382170350137 874.2262229947851 184.69729327042464Q880.581760615843 184.59641172088402 886.6850943630493 184.4450893965731Q892.7884281102556 184.29376707226223 897.7820648125154 184.04156319841073Q902.7757015147752 183.78935932455923 906.2561149739258 183.53715545070773Q909.7365284330766 183.28495157685623 910.8462254780233 183.08318847777502L909.0303575862924 193.37310653091632Q903.8853985597218 193.2722249813757 898.2360317854481 193.07046188229452Q893.3937174074993 192.86869878321332 887.139061335982 192.7678172336727Q880.8844052644647 192.6669356841321 874.2262229947851 192.56605413459152V261.97256021852496Q874.2262229947851 268.22721629004224 875.5881239135832 272.11115594735537Q876.9500248323814 275.9950956046685 879.1189781475043 278.21448969456173Q881.2879314626272 280.4338837844549 884.0621740749937 281.2409361807797Q886.8364166873602 282.04798857710455 889.7619816240376 282.04798857710455Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M127.0942570303466 375.9206111282864 121.31623309231645 375.0178446547981Q122.6957974858523 375.0585862534764 123.57274860551604 374.14169994795526Q124.44969972517977 373.2248136424341 124.9349675157356 371.60987560489735Q125.42023530629142 369.9949375673606 125.65117114388835 367.90683300335934Q125.88210698148526 365.81872843935815 126.01038240956572 363.5577751197546L126.33792802463341 355.0157737741702H146.890195607342V377.2945255602976H141.0472275424508V359.99187848732635H131.4818376094276L131.3128205826689 363.9865686539576Q131.22528675326672 366.15393751211326 131.04719377843946 368.14845761466654Q130.86910080361218 370.1429777172198 130.43970119184888 371.7926067213891Q130.01030158008555 373.4422357255585 129.21564007059916 374.5259201546363Q128.42097856111278 375.60960458371414 127.0942570303466 375.9206111282864ZM120.40459100602017 385.58320170100444V375.0178446547981H150.59121964093848V385.58320170100444H145.1302528795263V380.0H125.86555776743234V385.58320170100444Z M168.43923508262282 380.30495591252657Q164.28965279304452 380.30495591252657 161.1703059922141 378.6551265730967Q158.0509591913837 377.00529723366685 156.33618572509278 374.1094231480065Q154.62141225880185 371.21354906234615 154.62141225880185 367.50486157106224Q154.62141225880185 363.78407281568695 156.29241881039167 360.89122404604944Q157.96342536198148 357.99837527641193 160.89560323991608 356.35459656902776Q163.8277811178507 354.71081786164365 167.53808143477625 354.71081786164365Q171.2060273273819 354.71081786164365 174.0649915432077 356.31002324150586Q176.9239557590335 357.9092286213681 178.5602713439908 360.816397558299Q180.19658692894805 363.72356649522993 180.19658692894805 367.66782796577525Q180.19658692894805 368.02562674107145 180.17016549756323 368.50040609317756Q180.14374406617839 368.97518544528367 180.09695183545443 369.37372581925814H159.29739953635652V365.49562063069453H177.0078632666313L174.70092920090332 366.73037052565445Q174.74167079958158 364.5811535636359 173.81651495881272 362.9375751915123Q172.89135911804385 361.29399681938867 171.2832781253736 360.3627903465741Q169.6751971327034 359.43158387375956 167.55018269886767 359.43158387375956Q165.4251682650319 359.43158387375956 163.79369115699973 360.3627903465741Q162.1622140489675 361.29399681938867 161.26045432356062 362.9579459908514Q160.35869459815376 364.62189516231416 160.35869459815376 366.8525953216892V367.7916655874517Q160.35869459815376 370.0405176429639 161.38046021639337 371.76033499321915Q162.402225834633 373.4801523434744 164.27068941230783 374.4317296156281Q166.13915298998265 375.38330688778177 168.6038143029775 375.38330688778177Q170.7078518599138 375.38330688778177 172.38390229546795 374.711676587151Q174.0599527310221 374.0400462865202 175.36408455924715 372.6560440865803L178.52255506133537 376.268722806175Q176.81383222709016 378.2400471286268 174.25982392379092 379.2725015205767Q171.70581562049165 380.30495591252657 168.43923508262282 380.30495591252657Z M187.53732733464184 380.0V355.0157737741702H211.5005892832741V380.0H205.6576212183829V358.6074756168655L207.01338375425695 359.99187848732635H192.02453286365898L193.38029539953305 358.6074756168655V380.0Z M220.3386810721345 380.0V355.0157737741702H226.18164913702572V371.5031882030554L239.9551141839215 355.0157737741702H245.2878055172532V380.0H239.44483745236198V363.5065349390691L225.71816463619018 380.0Z M253.68902950014467 380.45743386878985Q252.98553321364363 380.45743386878985 252.17332588558045 380.31100654457225Q251.36111855751727 380.1645792203547 250.4462508199376 379.95925840132173L250.74515610041846 375.06302405988043Q251.06665108344043 375.1098162906044 251.34740446778414 375.1535832053055Q251.62815785212788 375.1973501200066 251.86211900574767 375.1973501200066Q253.2989640684572 375.1973501200066 254.11097106125987 374.29034617537485Q254.92297805406253 373.3833422307431 255.31466138317043 371.87792164758935Q255.70634471227834 370.3725010644356 255.86709220378933 368.47842246819675Q256.0278396953003 366.5843438719579 256.11537352470253 364.6448855353763L256.5304529691724 355.0157737741702H276.75961274321736V380.0H270.91059404628044V358.4037676234742L272.2663565821545 359.99187848732635H260.36539224881653L261.62151969119697 358.34487412865883L261.3060753402207 364.9437908158572Q261.1656986480488 368.24344949471686 260.7792595381658 371.0826489887639Q260.39282042828273 373.9218484828109 259.5701246617698 376.0206418205223Q258.7474288952569 378.1194351582337 257.3247036645803 379.2884345135118Q255.90197843390365 380.45743386878985 253.68902950014467 380.45743386878985Z M301.40702721420786 380.0V371.4628371313407L302.26905208901786 372.47733996241396H294.79035930139344Q289.6218363743379 372.47733996241396 286.68885208358245 370.2916188728607Q283.755867792827 368.10589778330734 283.755867792827 363.9926192860033Q283.755867792827 359.5985874043555 286.8669450584097 357.3071805892629Q289.97802232399243 355.0157737741702 295.21148937790906 355.0157737741702H306.6505718924957V380.0ZM283.44486124825477 380.0 290.1768918404586 370.4769746348543H296.16023659752165L289.69847095121185 380.0ZM301.40702721420786 369.6314888305397V358.3961041657868L302.26905208901786 359.9450862566024H295.36396733417234Q292.6685705188411 359.9450862566024 291.192596683095 360.94567466268205Q289.71662284734896 361.9462630687617 289.71662284734896 364.20399073708194Q289.71662284734896 368.40561454838775 295.20100093945933 368.40561454838775H302.26905208901786Z M315.46728613393554 380.0V355.0157737741702H321.3102541988268V375.0178446547981H333.2313940680221V355.0157737741702H339.0743621329133V380.0ZM337.3959026024541 385.58320170100444V379.837033605287L338.7516651383282 380.0H333.2313940680221V375.0178446547981H342.8568693638663V385.58320170100444Z M349.0173155630115 380.0V355.0157737741702H354.86028362790273V371.5031882030554L368.6337486747985 355.0157737741702H373.96644000813023V380.0H368.123471943239V363.5065349390691L354.3967991270672 380.0Z M398.64128265858693 380.0V371.4628371313407L399.50330753339694 372.47733996241396H392.0246147457725Q386.85609181871695 372.47733996241396 383.9231075279615 370.2916188728607Q380.9901232372061 368.10589778330734 380.9901232372061 363.9926192860033Q380.9901232372061 359.5985874043555 384.1012005027888 357.3071805892629Q387.2122777683715 355.0157737741702 392.44574482228813 355.0157737741702H403.88482733687476V380.0ZM380.67911669263384 380.0 387.4111472848377 370.4769746348543H393.3944920419007L386.9327263955909 380.0ZM398.64128265858693 369.6314888305397V358.3961041657868L399.50330753339694 359.9450862566024H392.5982227785514Q389.90282596322015 359.9450862566024 388.4268521274741 360.94567466268205Q386.95087829172803 361.9462630687617 386.95087829172803 364.20399073708194Q386.95087829172803 368.40561454838775 392.4352563838384 368.40561454838775H399.50330753339694Z  M430.4398240150192 372.1094534191891Q429.10221337528225 372.1094534191891 427.9412832199914 371.44972404738917Q426.78035306470053 370.78999467558924 426.09722757753866 369.64338468759183Q425.4141020903768 368.4967746995944 425.4141020903768 366.99014703309876Q425.4141020903768 365.51821033323563 426.09722757753866 364.3776509772839Q426.78035306470053 363.2370916213322 427.9412832199914 362.58038756555516Q429.10221337528225 361.9236835097781 430.4398240150192 361.9236835097781Q431.8181762534344 361.9236835097781 432.96176092540895 362.58038756555516Q434.1053455973835 363.2370916213322 434.79149640056824 364.3776509772839Q435.477647203753 365.51821033323563 435.477647203753 366.99014703309876Q435.477647203753 368.4967746995944 434.79149640056824 369.64338468759183Q434.1053455973835 370.78999467558924 432.96176092540895 371.44972404738917Q431.8181762534344 372.1094534191891 430.4398240150192 372.1094534191891Z  M464.7760450830733 380.4106416380659Q461.3916775555737 380.4106416380659 458.5968510537881 379.2950912231178Q455.80202455200254 378.17954080816975 453.9061327948615 376.054125703813L457.2941266441655 372.7855316697814Q458.75517423505784 374.23004019017833 460.5754330916276 374.9847665138073Q462.3956919481973 375.7394928374363 464.5525723679032 375.7394928374363Q467.0700765436677 375.7394928374363 468.9883576680894 374.69433110383466Q470.90663879251105 373.6491693702331 472.01291292413 371.77162984448967Q473.11918705574897 369.8940903187463 473.11918705574897 367.50486157106224Q473.11918705574897 365.07489122469997 472.01291292413 363.2177224982957Q470.90663879251105 361.36055377189143 468.9883576680894 360.3153920382898Q467.0700765436677 359.2702303046882 464.5525723679032 359.2702303046882Q462.3956919481973 359.2702303046882 460.5754330916276 360.0249566283172Q458.75517423505784 360.7796829519462 457.2941266441655 362.26493307102135L453.9061327948615 359.0023896690355Q455.80202455200254 356.8769745646787 458.5968510537881 355.7614241497306Q461.3916775555737 354.6458737347826 464.7760450830733 354.6458737347826Q468.7670987843426 354.6458737347826 471.87131900505875 356.2926777581896Q474.9755392257749 357.93948178159656 476.7514250900832 360.8353558672569Q478.5273109543915 363.7312299529173 478.5273109543915 367.50486157106224Q478.5273109543915 371.23775159052894 476.7514250900832 374.1570217915513Q474.9755392257749 377.07629199257366 471.87131900505875 378.7434668153198Q468.7670987843426 380.4106416380659 464.7760450830733 380.4106416380659ZM461.3646500466286 369.453996861494V365.26448445783706H474.92794565400885V369.453996861494Z M484.7022725843119 380.45743386878985Q483.9987762978109 380.45743386878985 483.18656896974767 380.31100654457225Q482.3743616416845 380.1645792203547 481.4594939041048 379.95925840132173L481.7583991845857 375.06302405988043Q482.0798941676077 375.1098162906044 482.3606475519514 375.1535832053055Q482.64140093629516 375.1973501200066 482.8753620899149 375.1973501200066Q484.3122071526244 375.1973501200066 485.1242141454271 374.29034617537485Q485.93622113822977 373.3833422307431 486.3279044673377 371.87792164758935Q486.7195877964456 370.3725010644356 486.88033528795654 368.47842246819675Q487.04108277946756 366.5843438719579 487.1286166088698 364.6448855353763L487.54369605333966 355.0157737741702H507.7728558273846V380.0H501.9238371304477V358.4037676234742L503.27959966632176 359.99187848732635H491.3786353329838L492.6347627753642 358.34487412865883L492.3193184243879 364.9437908158572Q492.17894173221606 368.24344949471686 491.792502622333 371.0826489887639Q491.40606351245 373.9218484828109 490.58336774593704 376.0206418205223Q489.76067197942416 378.1194351582337 488.3379467487475 379.2884345135118Q486.9152215180709 380.45743386878985 484.7022725843119 380.45743386878985Z M528.224697119115 380.30495591252657Q524.0751148295367 380.30495591252657 520.9557680287063 378.6551265730967Q517.8364212278759 377.00529723366685 516.121647761585 374.1094231480065Q514.4068742952941 371.21354906234615 514.4068742952941 367.50486157106224Q514.4068742952941 363.78407281568695 516.0778808468839 360.89122404604944Q517.7488873984737 357.99837527641193 520.6810652764083 356.35459656902776Q523.6132431543429 354.71081786164365 527.3235434712684 354.71081786164365Q530.991489363874 354.71081786164365 533.8504535796999 356.31002324150586Q536.7094177955257 357.9092286213681 538.3457333804829 360.816397558299Q539.9820489654402 363.72356649522993 539.9820489654402 367.66782796577525Q539.9820489654402 368.02562674107145 539.9556275340553 368.50040609317756Q539.9292061026706 368.97518544528367 539.8824138719466 369.37372581925814H519.0828615728487V365.49562063069453H536.7933253031234L534.4863912373955 366.73037052565445Q534.5271328360737 364.5811535636359 533.6019769953049 362.9375751915123Q532.676821154536 361.29399681938867 531.0687401618659 360.3627903465741Q529.4606591691957 359.43158387375956 527.3356447353599 359.43158387375956Q525.2106303015241 359.43158387375956 523.579153193492 360.3627903465741Q521.9476760854596 361.29399681938867 521.0459163600528 362.9579459908514Q520.1441566346459 364.62189516231416 520.1441566346459 366.8525953216892V367.7916655874517Q520.1441566346459 370.0405176429639 521.1659222528856 371.76033499321915Q522.1876878711251 373.4801523434744 524.0561514487999 374.4317296156281Q525.9246150264748 375.38330688778177 528.3892763394697 375.38330688778177Q530.493313896406 375.38330688778177 532.1693643319602 374.711676587151Q533.8454147675143 374.0400462865202 535.1495465957394 372.6560440865803L538.3080170978276 376.268722806175Q536.5992942635824 378.2400471286268 534.0452859602831 379.2725015205767Q531.4912776569838 380.30495591252657 528.224697119115 380.30495591252657Z M565.2139605781804 380.0 556.1987876343528 368.01070049621774 560.9667465477137 365.087803973391 572.1198365305105 380.0ZM547.322789371134 380.0V355.0157737741702H553.171808068071V380.0ZM551.4279935966721 369.9763748571449V365.1406468361606H559.9143270987245V369.9763748571449ZM561.5133270715475 368.1857681550221 556.0342084139982 367.5351147312908 565.2353381256008 355.0157737741702H571.4828971965122Z M582.3387048680273 380.0V358.5606833861415L583.6944674039014 359.99187848732635H573.5466039688488V355.0157737741702H596.9737738320971V359.99187848732635H586.8259103970445L588.1816729329186 358.5606833861415V380.0Z M616.0238616982715 380.30495591252657Q612.9460629089402 380.30495591252657 610.4442913908504 378.91853447412416Q607.9425198727604 377.5321130357218 606.4853040107117 374.6890818128311Q605.0280881486631 371.8460505899404 605.0280881486631 367.510912203108Q605.0280881486631 363.1229309535059 606.4354864639649 360.30027052995433Q607.8428847792667 357.4776101064027 610.3416309813338 356.0942139840232Q612.8403771834008 354.71081786164365 616.0238616982715 354.71081786164365Q619.6780935011441 354.71081786164365 622.5263689432596 356.30477902228097Q625.3746443853752 357.89874018291835 627.0184230927593 360.76819283719385Q628.6622018001434 363.6376454914694 628.6622018001434 367.510912203108Q628.6622018001434 371.38417891474654 627.0184230927593 374.2536315690221Q625.3746443853752 377.1230842232976 622.5263689432596 378.7140200679121Q619.6780935011441 380.30495591252657 616.0238616982715 380.30495591252657ZM602.1632837796096 389.07769276044735V355.0157737741702H607.7420375306525V360.9228947684379L607.5443801693069 367.5516538017862L608.0123024765464 374.1804128351345V389.07769276044735ZM615.3304531796991 375.32885119937043Q617.4373157173978 375.32885119937043 619.1065091080854 374.3802992432396Q620.775702498773 373.43174728710875 621.7649960535821 371.6568681708818Q622.7542896083912 369.88198905465487 622.7542896083912 367.510912203108Q622.7542896083912 365.0930431208371 621.7649960535821 363.3385348039493Q620.775702498773 361.58402648706146 619.1065091080854 360.63547453093065Q617.4373157173978 359.6869225747998 615.3304531796991 359.6869225747998Q613.2235906420005 359.6869225747998 611.5543972513129 360.63547453093065Q609.8852038606253 361.58402648706146 608.8959103058162 363.3385348039493Q607.9066167510072 365.0930431208371 607.9066167510072 367.510912203108Q607.9066167510072 369.88198905465487 608.8959103058162 371.6568681708818Q609.8852038606253 373.43174728710875 611.5543972513129 374.3802992432396Q613.2235906420005 375.32885119937043 615.3304531796991 375.32885119937043Z M646.5908889545848 380.30495591252657Q642.7459488948713 380.30495591252657 639.7376888801359 378.6581518891196Q636.7294288654006 377.0113478657126 634.9942845997705 374.1108600463229Q633.2591403341405 371.2103722269332 633.2591403341405 367.49797144775636Q633.2591403341405 363.74333121700874 635.0019094241042 360.86908187285474Q636.7446785140678 357.9948325287008 639.7363945977319 356.3528251951722Q642.728110681396 354.71081786164365 646.5908889545848 354.71081786164365Q650.4536672277736 354.71081786164365 653.4710554937649 356.3501839032956Q656.4884437597561 357.9895499449475 658.2055406673926 360.85918688388404Q659.9226375750291 363.72882382282063 659.9226375750291 367.4984541386292Q659.9226375750291 371.2256503264375 658.210889424761 374.1184990960751Q656.4991412744929 377.0113478657126 653.4665474127434 378.6581518891196Q650.4339535509938 380.30495591252657 646.5908889545848 380.30495591252657ZM646.5908889545848 375.32885119937043Q648.7384930909617 375.32885119937043 650.4076864816493 374.3802992432396Q652.0768798723368 373.43174728710875 653.0458026278068 371.65384285485896Q654.0147253832768 369.8759384226092 654.0147253832768 367.4997332579419Q654.0147253832768 365.0869924887914 653.0458026278068 363.3355094879264Q652.0768798723368 361.58402648706146 650.4076864816493 360.63547453093065Q648.7384930909617 359.6869225747998 646.611259753924 359.6869225747998Q644.4840264168862 359.6869225747998 642.8148330261986 360.63547453093065Q641.145639635511 361.58402648706146 640.156346080702 363.3355094879264Q639.1670525258928 365.0869924887914 639.1670525258928 367.4997332579419Q639.1670525258928 369.8759384226092 640.156346080702 371.65384285485896Q641.145639635511 373.43174728710875 642.8119571486448 374.3802992432396Q644.4782746617786 375.32885119937043 646.5908889545848 375.32885119937043Z M674.358446495669 380.4106416380659Q670.9740789681695 380.4106416380659 668.1792524663839 379.2950912231178Q665.3844259645983 378.17954080816975 663.4885342074573 376.054125703813L666.8765280567612 372.7855316697814Q668.3375756476536 374.23004019017833 670.1578345042233 374.9847665138073Q671.978093360793 375.7394928374363 674.134973780499 375.7394928374363Q676.6524779562635 375.7394928374363 678.5707590806851 374.69433110383466Q680.4890402051068 373.6491693702331 681.5953143367258 371.77162984448967Q682.7015884683448 369.8940903187463 682.7015884683448 367.50486157106224Q682.7015884683448 365.07489122469997 681.5953143367258 363.2177224982957Q680.4890402051068 361.36055377189143 678.5707590806851 360.3153920382898Q676.6524779562635 359.2702303046882 674.134973780499 359.2702303046882Q671.978093360793 359.2702303046882 670.1578345042233 360.0249566283172Q668.3375756476536 360.7796829519462 666.8765280567612 362.26493307102135L663.4885342074573 359.0023896690355Q665.3844259645983 356.8769745646787 668.1792524663839 355.7614241497306Q670.9740789681695 354.6458737347826 674.358446495669 354.6458737347826Q678.3495001969384 354.6458737347826 681.4537204176545 356.2926777581896Q684.5579406383706 357.93948178159656 686.3338265026789 360.8353558672569Q688.1097123669872 363.7312299529173 688.1097123669872 367.50486157106224Q688.1097123669872 371.23775159052894 686.3338265026789 374.1570217915513Q684.5579406383706 377.07629199257366 681.4537204176545 378.7434668153198Q678.3495001969384 380.4106416380659 674.358446495669 380.4106416380659ZM670.9470514592243 369.453996861494V365.26448445783706H684.5103470666046V369.453996861494Z M694.7183161515932 380.0V355.0157737741702H718.6815781002254V380.0H712.8386100353342V358.6074756168655L714.1943725712083 359.99187848732635H699.2055216806103L700.5612842164843 358.6074756168655V380.0Z M727.5196698890858 380.0V355.0157737741702H733.3626379539769V371.5031882030554L747.1361030008727 355.0157737741702H752.4687943342044V380.0H746.6258262693133V363.5065349390691L732.8991534531414 380.0Z M760.8700183170959 380.45743386878985Q760.1665220305948 380.45743386878985 759.3543147025316 380.31100654457225Q758.5421073744684 380.1645792203547 757.6272396368888 379.95925840132173L757.9261449173696 375.06302405988043Q758.2476399003916 375.1098162906044 758.5283932847353 375.1535832053055Q758.809146669079 375.1973501200066 759.0431078226989 375.1973501200066Q760.4799528854084 375.1973501200066 761.291959878211 374.29034617537485Q762.1039668710137 373.3833422307431 762.4956502001216 371.87792164758935Q762.8873335292295 370.3725010644356 763.0480810207405 368.47842246819675Q763.2088285122516 366.5843438719579 763.2963623416537 364.6448855353763L763.7114417861236 355.0157737741702H783.9406015601685V380.0H778.0915828632316V358.4037676234742L779.4473453991056 359.99187848732635H767.5463810657677L768.8025085081482 358.34487412865883L768.4870641571719 364.9437908158572Q768.3466874650001 368.24344949471686 767.960248355117 371.0826489887639Q767.5738092452339 373.9218484828109 766.751113478721 376.0206418205223Q765.9284177122081 378.1194351582337 764.5056924815315 379.2884345135118Q763.0829672508548 380.45743386878985 760.8700183170959 380.45743386878985Z M808.588016031159 380.0V371.4628371313407L809.450040905969 372.47733996241396H801.9713481183446Q796.8028251912891 372.47733996241396 793.8698409005336 370.2916188728607Q790.9368566097781 368.10589778330734 790.9368566097781 363.9926192860033Q790.9368566097781 359.5985874043555 794.0479338753609 357.3071805892629Q797.1590111409436 355.0157737741702 802.3924781948602 355.0157737741702H813.8315607094469V380.0ZM790.6258500652059 380.0 797.3578806574097 370.4769746348543H803.3412254144729L796.879459768163 380.0ZM808.588016031159 369.6314888305397V358.3961041657868L809.450040905969 359.9450862566024H802.5449561511235Q799.8495593357923 359.9450862566024 798.3735855000461 360.94567466268205Q796.8976116643001 361.9462630687617 796.8976116643001 364.20399073708194Q796.8976116643001 368.40561454838775 802.3819897564105 368.40561454838775H809.450040905969Z M822.6482749508867 380.0V355.0157737741702H828.4912430157779V375.0178446547981H840.4123828849732V355.0157737741702H846.2553509498645V380.0ZM844.5768914194052 385.58320170100444V379.837033605287L845.9326539552793 380.0H840.4123828849732V375.0178446547981H850.0378581808175V385.58320170100444Z M856.1983043799627 380.0V355.0157737741702H862.0412724448538V371.5031882030554L875.8147374917496 355.0157737741702H881.1474288250813V380.0H875.3044607601902V363.5065349390691L861.5777879440183 380.0Z M905.822271475538 380.0V371.4628371313407L906.684296350348 372.47733996241396H899.2056035627236Q894.0370806356681 372.47733996241396 891.1040963449126 370.2916188728607Q888.1711120541571 368.10589778330734 888.1711120541571 363.9926192860033Q888.1711120541571 359.5985874043555 891.2821893197398 357.3071805892629Q894.3932665853225 355.0157737741702 899.6267336392392 355.0157737741702H911.0658161538258V380.0ZM887.8601055095849 380.0 894.5921361017887 370.4769746348543H900.5754808588518L894.1137152125419 380.0ZM905.822271475538 369.6314888305397V358.3961041657868L906.684296350348 359.9450862566024H899.7792115955025Q897.0838147801712 359.9450862566024 895.6078409444251 360.94567466268205Q894.1318671086791 361.9462630687617 894.1318671086791 364.20399073708194Q894.1318671086791 368.40561454838775 899.6162452007894 368.40561454838775H906.684296350348Z" fill="currentColor"/><path d="M0 404 C180 430 330 498 520 500 C760 502 930 420 1078 282 C925 440 760 520 520 517 C320 515 170 445 0 418 Z" fill="currentColor"/><path d="M285 428 C420 470 560 492 700 490 C560 498 420 482 285 432 Z" fill="currentColor"/></symbol></svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Tet-a-tet"><svg viewBox="0 0 1080 585"><use href="#logo"/></svg></a>
+    <ul>
+      <li><a href="#services">Услуги и цены</a></li>
+      <li><a href="#studio">Студия</a></li>
+      <li><a href="#journal">Полезное</a></li>
+      <li><a href="#offers">Акции</a></li>
+      <li><a href="#master">Мастер</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <a class="btn" href="https://t.me/tetatet4828" target="_blank" rel="noopener">Записаться</a>
+    <button class="burger" aria-label="Меню"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="progress" id="prog"></div>
+<nav class="mmenu" aria-label="Меню"><a href="#services">Услуги и цены</a><a href="#studio">Студия</a><a href="#journal">Полезное</a><a href="#offers">Акции</a><a href="#master">Мастер</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a><div class="mm-foot">Мичуринский проспект, 9, корп. 4<br><a href="tel:+79856644828" style="font-family:var(--sans);font-size:15px;border:0">+7 (985) 664-48-28</a></div></nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="place kicker rv"><i></i>Москва · Мичуринский проспект</div>
+      <h1 class="rv d1"><span class="brand" style="display:block">Tet-a-tet</span><span class="what" style="display:block">студия депиляции<br>и электроэпиляции</span></h1>
+      <p class="lead rv d2">Гладкость без спешки. Шугаринг, воск и электроэпиляция в спокойной обстановке — один мастер, один клиент и внимание к каждой детали.</p>
+      <div class="actions rv d3">
+        <a class="btn" href="https://t.me/tetatet4828" target="_blank" rel="noopener">Записаться <span class="arr">→</span></a>
+        <a class="btn ghost" href="#services">Цены</a>
+      </div>
+      <div class="trust rv d3">
+        <div><b>125</b><span>отзывов на Картах</span></div>
+        <div><b>6+</b><span>лет опыта мастера</span></div>
+        <div><b>10–22</b><span>без выходных</span></div>
+      </div>
+    </div>
+    <div class="hero-pics rv d2">
+      <div class="main"><img src="img/hero.jpg" alt="Мастер Яна на процедуре" style="object-position:58% 50%"></div>
+      <div class="seal" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+          <text font-family="Montserrat" font-size="12.5" letter-spacing="4.2" fill="#B19870"><textPath href="#c">ДЕПИЛЯЦИЯ · ЭЛЕКТРОЭПИЛЯЦИЯ · TET-A-TET · </textPath></text></svg>
+        <svg class="mid" viewBox="0 0 1080 585"><use href="#logo"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Шугаринг</span><span>Полимерный воск</span><span>Классический воск</span><span>Электроэпиляция</span><span>Мужская депиляция</span><span>Глубокое бикини</span>
+  <span>Шугаринг</span><span>Полимерный воск</span><span>Классический воск</span><span>Электроэпиляция</span><span>Мужская депиляция</span><span>Глубокое бикини</span>
+</div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker rv">Услуги и цены</div><h2 class="rv d1">Подберём способ<br><em>под зону и кожу</em></h2></div>
+      <p class="rv d2">Нажмите на услугу, чтобы открыть цены по зонам. Цены — из нашего прайса на Яндекс Картах.</p>
+    </div>
+    <div class="accs">
+      <div class="acc rv">
+        <button class="acc-h" aria-expanded="false"><span class="acc-n">✦</span><span class="acc-t">Шугаринг</span><span class="acc-p"><small>от</small>500&nbsp;₽</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div class="acc-grid"><p>Сахарная паста удаляет волосы с корнем. Плотность подбираем под зону — от лица до ног.</p><ul class="plist"><li><span>Зона лица</span><i></i><b>500&nbsp;₽</b></li><li><span>Подмышечные впадины</span><i></i><b>650&nbsp;₽</b></li><li><span>Живот</span><i></i><b>700&nbsp;₽</b></li><li><span>Поясница</span><i></i><b>700&nbsp;₽</b></li><li><span>Ягодицы</span><i></i><b>700&nbsp;₽</b></li><li><span>Руки до локтя</span><i></i><b>1 000&nbsp;₽</b></li><li><span>Бикини классика</span><i></i><b>1 000&nbsp;₽</b></li><li><span>Руки полностью</span><i></i><b>1 200&nbsp;₽</b></li><li><span>Лицо полностью</span><i></i><b>1 300&nbsp;₽</b></li><li><span>Голени</span><i></i><b>1 300&nbsp;₽</b></li><li><span>Бёдра</span><i></i><b>1 300&nbsp;₽</b></li><li><span>Спина полностью</span><i></i><b>1 300&nbsp;₽</b></li><li><span>Глубокое бикини</span><i></i><b>2 000&nbsp;₽</b></li><li><span>Ноги полностью</span><i></i><b>2 400&nbsp;₽</b></li></ul></div></div></div>
+      </div>
+      <div class="acc rv">
+        <button class="acc-h" aria-expanded="false"><span class="acc-n">✦</span><span class="acc-t">Полимерный воск</span><span class="acc-p"><small>от</small>500&nbsp;₽</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div class="acc-grid"><p>Пластичный воск, который удобно наносить на небольшие и деликатные зоны.</p><ul class="plist"><li><span>Зона лица</span><i></i><b>500&nbsp;₽</b></li><li><span>Подмышечные впадины</span><i></i><b>650&nbsp;₽</b></li><li><span>Бикини классика</span><i></i><b>1 000&nbsp;₽</b></li><li><span>Живот</span><i></i><b>1 100&nbsp;₽</b></li><li><span>Поясница</span><i></i><b>1 100&nbsp;₽</b></li><li><span>Ягодицы</span><i></i><b>1 100&nbsp;₽</b></li><li><span>Лицо полностью</span><i></i><b>1 300&nbsp;₽</b></li><li><span>Руки до локтя</span><i></i><b>1 400&nbsp;₽</b></li><li><span>Спина полностью</span><i></i><b>1 500&nbsp;₽</b></li><li><span>Руки полностью</span><i></i><b>1 600&nbsp;₽</b></li><li><span>Голени</span><i></i><b>1 700&nbsp;₽</b></li><li><span>Бёдра</span><i></i><b>1 700&nbsp;₽</b></li><li><span>Глубокое бикини</span><i></i><b>2 000&nbsp;₽</b></li><li><span>Ноги полностью</span><i></i><b>3 000&nbsp;₽</b></li></ul></div></div></div>
+      </div>
+      <div class="acc rv">
+        <button class="acc-h" aria-expanded="false"><span class="acc-n">✦</span><span class="acc-t">Классический воск</span><span class="acc-p"><small>от</small>700&nbsp;₽</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div class="acc-grid"><p>Быстрый способ для больших зон — ноги, руки, спина.</p><ul class="plist"><li><span>Живот</span><i></i><b>700&nbsp;₽</b></li><li><span>Поясница</span><i></i><b>700&nbsp;₽</b></li><li><span>Ягодицы</span><i></i><b>700&nbsp;₽</b></li><li><span>Руки до локтя</span><i></i><b>1 000&nbsp;₽</b></li><li><span>Спина полностью</span><i></i><b>1 200&nbsp;₽</b></li><li><span>Руки полностью</span><i></i><b>1 200&nbsp;₽</b></li><li><span>Голени</span><i></i><b>1 200&nbsp;₽</b></li><li><span>Бёдра</span><i></i><b>1 200&nbsp;₽</b></li><li><span>Ноги полностью</span><i></i><b>2 100&nbsp;₽</b></li></ul></div></div></div>
+      </div>
+      <div class="acc rv">
+        <button class="acc-h" aria-expanded="false"><span class="acc-n">✦</span><span class="acc-t">Электроэпиляция</span><span class="acc-p"><small>от</small>1 000&nbsp;₽</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div class="acc-grid"><p>Мастер работает с каждым волоском отдельно. Количество сеансов обсудим на первом визите. Перед процедурой волоски не удаляйте — им нужно отрасти на 2–3 мм.</p><ul class="plist"><li><span>Процедура электроэпиляции</span><i></i><b>1 000&nbsp;₽</b></li></ul></div></div></div>
+      </div>
+      <div class="acc rv">
+        <button class="acc-h" aria-expanded="false"><span class="acc-n">✦</span><span class="acc-t">Мужская депиляция</span><span class="acc-p"><small>от</small>800&nbsp;₽</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div class="acc-grid"><p>Воск для плотных и жёстких волос. Спокойная обстановка, только вы и мастер.</p><ul class="plist"><li><span>Зона лица</span><i></i><b>800&nbsp;₽</b></li><li><span>Подмышечные впадины</span><i></i><b>1 000&nbsp;₽</b></li><li><span>Руки до локтя</span><i></i><b>1 600&nbsp;₽</b></li><li><span>Поясница</span><i></i><b>1 600&nbsp;₽</b></li><li><span>Живот</span><i></i><b>1 600&nbsp;₽</b></li><li><span>Грудь</span><i></i><b>1 600&nbsp;₽</b></li><li><span>Голени</span><i></i><b>2 000&nbsp;₽</b></li><li><span>Бёдра</span><i></i><b>2 000&nbsp;₽</b></li><li><span>Ноги полностью</span><i></i><b>3 500&nbsp;₽</b></li><li><span>Глубокое бикини</span><i></i><b>5 000&nbsp;₽</b></li></ul></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="studio" class="studio">
+  <div class="wrap st-grid">
+    <div class="st-g rv">
+        <img class="g1" src="img/room.jpg" alt="Кабинет студии Tet-a-tet">
+        <img class="g2" src="img/towels.jpg" alt="Свежие полотенца">
+        <img class="g3" src="img/shelves.jpg" alt="Полки с уходовой косметикой">
+      </div>
+    <div class="st-text">
+      <div class="kicker rv">Студия</div>
+      <h2 class="rv d1">Светлый кабинет<br><em>на первом этаже</em></h2>
+      <p class="rv d2 st-lead">Студия на Мичуринском проспекте, вход с крыльца. Светлый кабинет, удобная кушетка и всё необходимое под рукой у мастера.</p>
+      <ol class="st-list">
+        <li class="rv"><b>Один на один</b>Во время процедуры в кабинете только вы и мастер.</li>
+        <li class="rv d1"><b>Одноразовое</b>Шпатели, перчатки и простыни открываются при вас.</li>
+        <li class="rv d2"><b>Уход после</b>Подскажем, чем ухаживать за кожей дома и когда приходить снова.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="journal dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker rv">Полезно знать</div><h2 class="rv d1">Коротко о главном —<br><em>до и после процедуры</em></h2></div>
+      <div class="jr-ctrl rv d2"><button class="arw jprev" aria-label="Назад">←</button><button class="arw jnext" aria-label="Вперёд">→</button></div>
+    </div>
+  </div>
+  <div class="strip rv d2"><div class="track2"><article class="tip"><img src="img/tips/prep.jpg" alt="" ><div class="tip-t"><div class="k">До процедуры</div><h3>Как подготовиться</h3><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div></article><article class="tip"><img src="img/tips/after.jpg" alt="" ><div class="tip-t"><div class="k">В первые сутки</div><h3>Что лучше отложить</h3><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div></article><article class="tip"><img src="img/tips/ingrown.jpg" alt="" ><div class="tip-t"><div class="k">После процедуры</div><h3>Как избежать вросших волос</h3><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div></article><article class="tip"><img src="img/tips/spf.jpg" alt="" ><div class="tip-t"><div class="k">Летом</div><h3>Крем от солнца</h3><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div></article><article class="tip"><img src="img/tips/summer.jpg" alt="" ><div class="tip-t"><div class="k">Электроэпиляция</div><h3>Можно ли делать летом</h3><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div></article><article class="tip"><img src="img/tips/regular.jpg" alt="" ><div class="tip-t"><div class="k">Регулярный уход</div><h3>Когда приходить снова</h3><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div></article></div></div>
+</section>
+
+<section id="offers" class="offers2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker rv">Акции</div><h2 class="rv d1">Небольшие<br><em>подарки от студии</em></h2></div>
+      <p class="rv d2">Подробности и условия — у администратора.</p>
+    </div>
+    <div class="ob-row">
+      <article class="ob rv"><div class="ob-t"><div class="k">Первое посещение</div><h3>Уход<br>в подарок</h3><p>Если вы впервые пришли к нам на депиляцию, после процедуры сделаем уход за кожей в подарок.</p></div>
+        <div class="ob-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="o1" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="96" fill="none" stroke="#302923" stroke-width=".9"/><circle cx="100" cy="100" r="62" fill="none" stroke="#302923" stroke-width=".6" opacity=".6"/><text font-family="Montserrat" font-size="11" letter-spacing="3.6" fill="#302923"><textPath href="#o1">ПЕРВЫЙ ВИЗИТ · TET-A-TET · ПОДАРОК · </textPath></text><text x="100" y="122" text-anchor="middle" font-family="Playfair Display" font-size="64" fill="#302923">У</text></svg></div></article>
+      <article class="ob dk rv d1"><div class="ob-t"><div class="k">Комплимент</div><h3>Ко дню<br><em>рождения</em></h3><p>В месяц вашего дня рождения приготовили для вас подарок от студии.</p></div>
+        <div class="ob-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="o2" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="96" fill="none" stroke="#B19870" stroke-width=".9"/><circle cx="100" cy="100" r="62" fill="none" stroke="#B19870" stroke-width=".6" opacity=".6"/><text font-family="Montserrat" font-size="11" letter-spacing="3.6" fill="#B19870"><textPath href="#o2">С ДНЁМ РОЖДЕНИЯ · TET-A-TET · КОМПЛИМЕНТ · </textPath></text><text x="100" y="122" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="64" fill="#B19870">Д</text></svg></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="master" class="master">
+  <div class="wrap master-grid">
+    <div class="m-photo rv"><img src="img/yana.jpg" alt="Яна Грудина, мастер Tet-a-tet"></div>
+    <div>
+      <div class="kicker rv">Мастер</div>
+      <h2 class="rv d1">Яна Грудина —<br><em>мастер и основатель</em></h2>
+      <p class="rv d2">Я занимаюсь депиляцией и электроэпиляцией больше шести лет, я тренер-технолог по шугарингу и восковой депиляции. Tet-a-tet появилась из простой мысли: процедура, о которой обычно думают как о неизбежной, может проходить спокойно, без спешки и неловкости.</p>
+      <p class="rv d2">Перед каждым визитом я уточняю, какая у вас кожа, подбираю пасту или воск под зону и объясняю каждый этап.</p>
+      <div class="quote rv d3">«Мне важно, чтобы вы уходили не только с гладкой кожей, но и с ощущением, что о вас позаботились».</div>
+      <div class="sign rv d3">Яна Грудина<small>основатель Tet-a-tet · тренер-технолог</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews dark">
+  <div class="wrap">
+    <div class="rv-head">
+      <div class="kicker rv">Отзывы</div>
+      <div class="rv-big rv d1"><span>125</span><em>отзывов на Яндекс&nbsp;Картах</em></div>
+    </div>
+    <div class="slider rv d2">
+      <div class="q-mark" aria-hidden="true">“</div>
+      <div class="slides"><figure class="sl on"><blockquote>«Яна замечательный мастер, профессионал. Бикини за 15 минут, при этом качественно и не больно.»</blockquote><figcaption>Ксения Марчук<span>22 ноября 2026 · Яндекс Карты</span></figcaption></figure><figure class="sl"><blockquote>«Самый чуткий и отзывчивый мастер Яна! Внимательно относится к проблемным зонам, даёт хорошие рекомендации по уходу за кожей.»</blockquote><figcaption>Маря<span>20 ноября 2026 · Яндекс Карты</span></figcaption></figure><figure class="sl"><blockquote>«В салоне очень уютно, тепло и спокойно. Мастер Яна очень внимательная, сделала всё быстро, аккуратно и чисто. Обязательно приду ещё.»</blockquote><figcaption>Маргуба Усманова<span>16 ноября 2026 · Яндекс Карты</span></figcaption></figure><figure class="sl"><blockquote>«Хочу поблагодарить мастера Яну: профессиональная и быстрая работа, чистый кабинет, приятная атмосфера.»</blockquote><figcaption>Анна Комарова<span>15 ноября 2026 · Яндекс Карты</span></figcaption></figure></div>
+      <div class="sl-nav">
+        <button class="arw prev" aria-label="Назад">←</button>
+        <div class="dots"><button class="dot on" aria-label="Отзыв 1"></button><button class="dot" aria-label="Отзыв 2"></button><button class="dot" aria-label="Отзыв 3"></button><button class="dot" aria-label="Отзыв 4"></button></div>
+        <button class="arw next" aria-label="Вперёд">→</button>
+        <a class="all" href="https://yandex.ru/maps/org/tet_a_tet/173699401583/reviews/" target="_blank" rel="noopener">Все отзывы →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="contacts" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="kicker rv">Контакты</div>
+      <h2 class="rv d1" style="margin-top:18px">Ждём вас<br><em>в Tet-a-tet</em></h2>
+      <div class="info">
+        <div class="rv"><span>Адрес</span><b>Москва, Мичуринский проспект, 9, корп. 4, первый этаж<br><a class="route-link" href="https://yandex.ru/maps/org/tet_a_tet/173699401583/" target="_blank" rel="noopener">Открыть на Яндекс Картах →</a> &nbsp; <a class="route-link" href="https://yandex.ru/maps/?rtext=~55.700679,37.508265" target="_blank" rel="noopener">Построить маршрут →</a></b></div>
+        <div class="rv"><span>Как пройти</span><b>Вход с крыльца, через стеклянные двери, внутри налево</b></div>
+        <div class="rv"><span>Телефон</span><b><a href="tel:+79856644828">+7 (985) 664-48-28</a></b></div>
+        <div class="rv"><span>Часы</span><b>Ежедневно с 10:00 до 22:00</b></div>
+      </div>
+      <div class="actions rv">
+        <a class="btn" href="https://t.me/tetatet4828" target="_blank" rel="noopener">Записаться в Telegram <span class="arr">→</span></a>
+        <a class="btn ghost" href="https://dikidi.ru/1722482" target="_blank" rel="noopener">Онлайн-запись</a>
+      </div>
+    </div>
+    <div class="c-wrap rv d2"><div class="c-photo"><img src="img/facade.jpg" alt="Вход в студию с крыльца"></div></div>
+  </div>
+</section>
+</main>
+
+<button class="totop" id="totop" aria-label="Наверх"><svg class="pr" viewBox="0 0 66 66"><circle cx="33" cy="33" r="32"/></svg><span class="ar">↑</span></button>
+<div class="mbar" id="mbar"><a class="btn" href="https://t.me/tetatet4828" target="_blank" rel="noopener">Записаться</a><a class="btn ghost" href="tel:+79856644828">Позвонить</a></div>
+<footer>
+  <div class="wrap foot">
+    <svg class="logo" viewBox="0 0 1080 585" aria-label="Tet-a-tet"><use href="#logo"/></svg>
+    <div>© 2026 Tet-a-tet · студия депиляции и электроэпиляции</div>
+    <div><a href="tel:+79856644828">+7 (985) 664-48-28</a> · <a href="https://t.me/tetatet4828" target="_blank" rel="noopener">Telegram</a> · <a href="https://yandex.ru/maps/org/tet_a_tet/173699401583/" target="_blank" rel="noopener">Яндекс Карты</a></div>
+    <div class="credit">Дизайн и разработка — <a href="https://reprintseva.pro/" target="_blank" rel="noopener">Юлия Репринцева</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var h=document.getElementById('hdr');
+  function onS(){h.classList.toggle('solid',window.scrollY>40)}
+  onS(); addEventListener('scroll',onS,{passive:true});
+  addEventListener('load',function(){document.body.classList.add('loaded')});
+  setTimeout(function(){document.body.classList.add('loaded')},600);
+
+  document.querySelectorAll('.acc-h').forEach(function(b){b.addEventListener('click',function(){var a=b.parentElement;var o=a.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+  var sl=[].slice.call(document.querySelectorAll('.sl')),dt=[].slice.call(document.querySelectorAll('.dot')),cur=0,tm;
+  function go(n){cur=(n+sl.length)%sl.length;sl.forEach(function(x,i){x.classList.toggle('on',i===cur)});dt.forEach(function(x,i){x.classList.toggle('on',i===cur)});clearInterval(tm);tm=setInterval(function(){go(cur+1)},7000)}
+  if(sl.length){document.querySelector('.prev').onclick=function(){go(cur-1)};document.querySelector('.next').onclick=function(){go(cur+1)};dt.forEach(function(d,i){d.onclick=function(){go(i)}});go(0)}
+
+  var st=document.querySelector('.strip');
+  if(st){var step=function(){return st.querySelector('.tip').offsetWidth+22};
+    document.querySelector('.jprev').onclick=function(){st.scrollBy({left:-step()*2,behavior:'smooth'})};
+    document.querySelector('.jnext').onclick=function(){st.scrollBy({left:step()*2,behavior:'smooth'})};
+    var down=false,sx=0,sl0=0;
+    st.addEventListener('mousedown',function(e){down=true;sx=e.pageX;sl0=st.scrollLeft;st.classList.add('drag')});
+    addEventListener('mouseup',function(){down=false;st.classList.remove('drag')});
+    st.addEventListener('mousemove',function(e){if(!down)return;e.preventDefault();st.scrollLeft=sl0-(e.pageX-sx)});}
+
+  var prog=document.getElementById('prog'),tt=document.getElementById('totop'),mb=document.getElementById('mbar'),circ=tt.querySelector('circle');
+  var links=[].slice.call(document.querySelectorAll('.nav ul a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+    prog.style.width=(p*100)+'%'; circ.style.strokeDashoffset=201*(1-p);
+    tt.classList.toggle('show',scrollY>innerHeight*.8); mb.classList.toggle('show',scrollY>innerHeight*.6);
+    var cur=-1; secs.forEach(function(sct,i){if(sct&&sct.getBoundingClientRect().top<innerHeight*.35)cur=i}); links.forEach(function(a,i){a.classList.toggle('act',i===cur)});}
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  document.querySelector('.burger').onclick=function(){document.body.classList.toggle('menu')};
+  [].forEach.call(document.querySelectorAll('.mmenu a'),function(a){a.addEventListener('click',function(){document.body.classList.remove('menu')})});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
