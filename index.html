@@ -375,9 +375,7 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 .c-photo img{width:100%;height:100%;object-fit:cover}
 .visit-photos{align-self:center}
 .visit-entrance .photo-frame{aspect-ratio:4/3}
-.visit-route{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:48px;padding-top:24px}
-.visit-route h3{font-size:clamp(25px,3vw,36px);margin-bottom:20px}
-.visit-route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.visit-route{position:relative;z-index:2;margin-top:48px}
 .photo-viewer{width:min(1080px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;border:0;border-radius:8px;background:var(--milk);color:var(--cof);padding:12px}
 .photo-viewer::backdrop{background:rgba(27,22,18,.84)}
 body:has(.photo-viewer[open]){overflow:hidden}
@@ -390,7 +388,6 @@ body:has(.photo-viewer[open]){overflow:hidden}
   .studio-gallery{margin-top:28px}
   .studio-more-grid{grid-auto-columns:79%;gap:12px}
   .studio-gallery-controls button{width:36px;height:36px}
-  .visit-route-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
 @media (max-width:360px){
   .photo-caption{font-size:12px}
@@ -576,28 +573,32 @@ footer .wrap{padding-right:0}
       </ol>
     </div>
   </div>
-  <div class="wrap studio-gallery" aria-labelledby="studio-gallery-title" data-studio-gallery>
+  <div class="wrap studio-gallery" aria-labelledby="studio-gallery-title" data-photo-carousel>
     <div class="studio-gallery-head">
       <h3 id="studio-gallery-title">Фотографии студии</h3>
       <div class="studio-gallery-controls" aria-label="Листание фотографий">
-        <button type="button" data-studio-step="-1" aria-controls="studio-gallery-track" aria-label="Предыдущие фото" disabled>←</button>
-        <button type="button" data-studio-step="1" aria-controls="studio-gallery-track" aria-label="Следующие фото">→</button>
+        <button type="button" data-photo-scroll="-1" aria-controls="studio-gallery-track" aria-label="Предыдущие фото" disabled>←</button>
+        <button type="button" data-photo-scroll="1" aria-controls="studio-gallery-track" aria-label="Следующие фото">→</button>
       </div>
     </div>
     <div class="studio-more-grid" id="studio-gallery-track">
       <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-bed.webp">
   <span class="photo-frame"><img src="img/studio/studio-bed.webp" alt="Кушетка и рабочий столик, вид из проёма" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Кушетка</span>
 </a>
-      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-curtain.webp">
-        <span class="photo-frame"><img src="img/studio/studio-curtain.webp" alt="Кушетка за светлой перегородкой рядом с чёрной занавеской" width="1200" height="900" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Кабинет со стороны занавески</span>
-      </a>
       <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-workspace.webp">
   <span class="photo-frame"><img src="img/studio/studio-workspace.webp" alt="Рабочий столик с флаконами и воскоплавами под тремя панно" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Рабочее место мастера</span>
 </a>
       <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-spatulas.webp">
         <span class="photo-frame"><img src="img/studio/studio-spatulas.webp" alt="Деревянные шпатели в четырёх стаканах на рабочем столике" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Шпатели</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-curtain.webp">
+        <span class="photo-frame"><img src="img/studio/studio-curtain.webp" alt="Кушетка за светлой перегородкой рядом с чёрной занавеской" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кабинет со стороны занавески</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-exit.webp">
+        <span class="photo-frame"><img src="img/studio/studio-exit.webp" alt="Дверь кабинета с красным бантом, банкетка и фигурное зеркало" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Дверь кабинета и зеркало</span>
       </a>
     </div>
   </div>
@@ -685,9 +686,15 @@ footer .wrap{padding-right:0}
 </a>
     </div>
   </div>
-  <div class="wrap visit-route" aria-labelledby="visit-route-title">
-    <h3 id="visit-route-title">Как найти студию</h3>
-    <div class="visit-route-grid">
+  <div class="wrap studio-gallery visit-route" aria-labelledby="visit-route-title" data-photo-carousel>
+    <div class="studio-gallery-head">
+      <h3 id="visit-route-title">Как найти студию</h3>
+      <div class="studio-gallery-controls" aria-label="Листание маршрута">
+        <button type="button" data-photo-scroll="-1" aria-controls="visit-route-track" aria-label="Предыдущие фото маршрута" disabled>←</button>
+        <button type="button" data-photo-scroll="1" aria-controls="visit-route-track" aria-label="Следующие фото маршрута">→</button>
+      </div>
+    </div>
+    <div class="studio-more-grid visit-route-grid" id="visit-route-track">
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-glass.webp">
         <span class="photo-frame"><img src="img/studio/visit-glass.webp" alt="Стеклянные двери на площадке справа от вывески «Ателье»" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Стеклянная дверь у ателье</span>
@@ -781,10 +788,9 @@ footer .wrap{padding-right:0}
   tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
   document.querySelector('.burger').onclick=function(){document.body.classList.toggle('menu')};
   [].forEach.call(document.querySelectorAll('.mmenu a'),function(a){a.addEventListener('click',function(){document.body.classList.remove('menu')})});
-  var studioGallery = document.querySelector('[data-studio-gallery]');
-  if (studioGallery) {
-    var galleryTrack = studioGallery.querySelector('.studio-more-grid');
-    var galleryButtons = Array.from(studioGallery.querySelectorAll('[data-studio-step]'));
+  document.querySelectorAll('[data-photo-carousel]').forEach(function(carousel) {
+    var galleryTrack = carousel.querySelector('.studio-more-grid');
+    var galleryButtons = Array.from(carousel.querySelectorAll('[data-photo-scroll]'));
     function updateGalleryButtons() {
       galleryButtons[0].disabled = galleryTrack.scrollLeft < 2;
       galleryButtons[1].disabled = galleryTrack.scrollLeft + galleryTrack.clientWidth >= galleryTrack.scrollWidth - 2;
@@ -793,13 +799,13 @@ footer .wrap{padding-right:0}
       button.addEventListener('click', function() {
         var card = galleryTrack.firstElementChild;
         var gap = parseFloat(getComputedStyle(galleryTrack).columnGap);
-        galleryTrack.scrollBy({left: (card.getBoundingClientRect().width + gap) * Number(button.dataset.studioStep)});
+        galleryTrack.scrollBy({left: (card.getBoundingClientRect().width + gap) * Number(button.dataset.photoScroll)});
       });
     });
     galleryTrack.addEventListener('scroll', updateGalleryButtons, {passive:true});
     addEventListener('resize', updateGalleryButtons);
     updateGalleryButtons();
-  }
+  });
 
   var viewer = document.querySelector('.photo-viewer');
   if (viewer && typeof viewer.showModal === 'function') {
