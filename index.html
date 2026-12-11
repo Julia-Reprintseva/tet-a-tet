@@ -255,13 +255,23 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 .studio-gallery{margin-top:38px;padding-top:23px;border-top:1px solid var(--line)}
 .studio-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .studio-gallery h3{font-size:clamp(24px,3vw,36px);line-height:1.15}
+#studio-gallery-title{margin-bottom:18px}
+.studio-gallery-row + .studio-gallery-row{margin-top:24px}
+.studio-gallery-head h4{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);font-weight:400;line-height:1.15}
+.studio-gallery-row .studio-gallery-head{margin-bottom:12px}
 .studio-gallery-controls{display:flex;gap:8px;flex-shrink:0}
 .studio-gallery-controls button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--cof);font:inherit;cursor:pointer}
 .studio-gallery-controls button:hover:not(:disabled){background:var(--cof);color:var(--milk)}
 .studio-gallery-controls button:disabled{opacity:.38;cursor:default}
 .studio-gallery-controls button:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
-.studio-more-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 0 8px}
-.studio-more-grid .photo-zoom{scroll-snap-align:start;scroll-snap-stop:always}
+.studio-more-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 0 18px}
+.studio-more-grid::-webkit-scrollbar{height:4px}
+.studio-more-grid::-webkit-scrollbar-track{background:rgba(48,41,35,.08);border-radius:4px}
+.studio-more-grid::-webkit-scrollbar-thumb{background:rgba(138,109,63,.56);border-radius:4px}
+@supports not selector(::-webkit-scrollbar){
+  .studio-more-grid{scrollbar-width:thin;scrollbar-color:#a48e6d rgba(48,41,35,.08)}
+}
+.studio-more-grid .photo-zoom{scroll-snap-align:start}
 .studio-more-grid .photo-zoom:focus-visible{outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.studio-more-grid{scroll-behavior:auto}}
 .tools{margin-top:110px}
@@ -323,19 +333,11 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 
 .tip{flex:0 0 auto;width:clamp(270px,24vw,340px);scroll-snap-align:start;background:rgba(246,241,233,.05);border:1px solid rgba(177,152,112,.25);border-radius:10px;overflow:hidden;transition:transform .6s var(--ease),border-color .5s}
 .tip:hover{transform:translateY(-6px);border-color:var(--gold)}
-.tip-cover{isolation:isolate;position:relative;display:flex;align-items:flex-end;min-height:180px;aspect-ratio:4/3;padding:20px 22px;background:#4e3e32;color:var(--milk);border-bottom:1px solid rgba(177,152,112,.32)}
-.tip-cover img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
-.tip-cover.has-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 28%,rgba(37,29,24,.52) 65%,rgba(37,29,24,.94) 100%)}
-.tip-cover.sand{background:#d7c8b0;color:#302923}
-.tip-cover.ochre{background:#68523e}
-.tip-cover.cream{background:#e7dbcb;color:#302923}
-.tip-cover:not(.has-photo)::before{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.16;pointer-events:none}
-.tip-heading{width:100%;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end}
-.tip-t{padding:20px 22px 24px}
-.tip .k{font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--cream)}
-.tip-cover.sand .k,.tip-cover.cream .k{color:#594631}
-.tip h3{font-size:clamp(24px,2.1vw,31px);line-height:1.13;color:inherit;margin:8px 0 0;text-wrap:balance}
-.tip-t p{font-size:15px;line-height:1.55;color:var(--cream)}
+.tip img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none;user-select:none}
+.tip-t{padding:24px 24px 28px}
+.tip .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.tip h3{font-size:26px;color:var(--milk);margin:10px 0 10px}
+.tip p{font-size:15px;line-height:1.55;color:var(--cream)}
 
 /* VISIT */
 .visit-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start}
@@ -566,7 +568,7 @@ footer .wrap{padding-right:0}
       <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-sofa.webp">
   <span class="photo-frame"><img src="img/studio/studio-sofa.webp" alt="Диван, столик с сухоцветами и картина" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Место для отдыха</span>
 </a>
-      <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-supplies.webp">
+      <a class="photo-zoom " data-photo-set="equipment" href="img/studio/studio-supplies.webp">
   <span class="photo-frame"><img src="img/studio/studio-supplies.webp" alt="Корзинка с простынями и расходными материалами в упаковках" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Расходные материалы</span>
 </a>
     </div>
@@ -581,24 +583,80 @@ footer .wrap{padding-right:0}
       </ol>
     </div>
   </div>
-  <div class="wrap studio-gallery" aria-labelledby="studio-gallery-title" data-photo-carousel>
-    <div class="studio-gallery-head">
-      <h3 id="studio-gallery-title">Фотографии студии</h3>
-      <div class="studio-gallery-controls" aria-label="Листание фотографий">
-        <button type="button" data-photo-scroll="-1" aria-controls="studio-gallery-track" aria-label="Предыдущие фото" disabled>←</button>
-        <button type="button" data-photo-scroll="1" aria-controls="studio-gallery-track" aria-label="Следующие фото">→</button>
+  <div class="wrap studio-gallery" aria-labelledby="studio-gallery-title">
+    <h3 id="studio-gallery-title">Фотографии студии</h3>
+    <div class="studio-gallery-row" data-photo-carousel aria-labelledby="studio-room-gallery-title">
+      <div class="studio-gallery-head">
+        <h4 id="studio-room-gallery-title">Кабинет</h4>
+        <div class="studio-gallery-controls" aria-label="Листание фотографий">
+          <button type="button" data-photo-scroll="-1" aria-controls="studio-gallery-track" aria-label="Кабинет — предыдущие фото" disabled>←</button>
+          <button type="button" data-photo-scroll="1" aria-controls="studio-gallery-track" aria-label="Кабинет — следующие фото">→</button>
+        </div>
       </div>
-    </div>
-    <div class="studio-more-grid" id="studio-gallery-track">
-      <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-bed.webp">
-  <span class="photo-frame"><img src="img/studio/studio-bed.webp" alt="Кушетка и рабочий столик, вид из проёма" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Кушетка</span>
-</a>
-      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-workspace.webp">
-  <span class="photo-frame"><img src="img/studio/studio-workspace.webp" alt="Рабочий столик с флаконами и воскоплавами под тремя панно" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Рабочее место мастера</span>
-</a>
-      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-spatulas.webp">
-        <span class="photo-frame"><img src="img/studio/studio-spatulas.webp" alt="Деревянные шпатели в четырёх стаканах на рабочем столике" width="1200" height="900" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Шпатели</span>
+      <div class="studio-more-grid" id="studio-gallery-track">
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-bed.webp">
+        <span class="photo-frame"><img src="img/studio/studio-bed.webp" alt="Кушетка и рабочий столик, вид из проёма" width="1448" height="1086" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кушетка из проёма</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-bed-overview.webp">
+        <span class="photo-frame"><img src="img/studio/studio-bed-overview.webp" alt="Кушетка в центре кабинета, слева телевизор" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кушетка с верхней точки</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-bed-top.webp">
+        <span class="photo-frame"><img src="img/studio/studio-bed-top.webp" alt="Крупный план кушетки и белой простыни сверху" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Простыня на кушетке</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-bed-side.webp">
+        <span class="photo-frame"><img src="img/studio/studio-bed-side.webp" alt="Кушетка сбоку, сзади шкаф и кондиционер" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кушетка сбоку</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-bed-cabinet.webp">
+        <span class="photo-frame"><img src="img/studio/studio-bed-cabinet.webp" alt="Кушетка, шкаф и зеркало в кабинете Tet-a-tet" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кабинет со стороны шкафа</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-low-angle.webp">
+        <span class="photo-frame"><img src="img/studio/studio-low-angle.webp" alt="Диван, кушетка, телевизор и сухоцветы в кабинете" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кабинет с нижней точки</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-reflection-side.webp">
+        <span class="photo-frame"><img src="img/studio/studio-reflection-side.webp" alt="Кабинет и кушетка в отражении фигурного зеркала" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Отражение сбоку</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-waiting-side.webp">
+        <span class="photo-frame"><img src="img/studio/studio-waiting-side.webp" alt="Диван, столик с сухоцветами и зеркало вдоль стены" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Диван и зеркало</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-sofa-detail.webp">
+        <span class="photo-frame"><img src="img/studio/studio-sofa-detail.webp" alt="Угол светлого дивана и ваза с сухоцветами сбоку" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Диван и ваза сбоку</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-flowers.webp">
+        <span class="photo-frame"><img src="img/studio/studio-flowers.webp" alt="Сухоцветы и стеклянная ваза в мягком фокусе" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Сухоцветы крупным планом</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-side-table.webp">
+        <span class="photo-frame"><img src="img/studio/studio-side-table.webp" alt="Ваза с сухоцветами и журналы на круглом столике" width="960" height="1280" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Столик у дивана</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-magazines.webp">
+        <span class="photo-frame"><img src="img/studio/studio-magazines.webp" alt="Журналы крупным планом на столике у дивана" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Журналы на столике</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-art.webp">
+        <span class="photo-frame"><img src="img/studio/studio-art.webp" alt="Золотистое панно с портретом на стене кабинета" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Панно в кабинете</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-sign.webp">
+        <span class="photo-frame"><img src="img/studio/studio-sign.webp" alt="Табличка Tet-a-tet под красным бантом на двери" width="960" height="1280" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Табличка Tet-a-tet</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-bow.webp">
+        <span class="photo-frame"><img src="img/studio/studio-bow.webp" alt="Красный бант крупным планом на чёрной двери" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Красный бант на двери</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-award.webp">
+        <span class="photo-frame"><img src="img/studio/studio-award.webp" alt="Наклейка Яндекс Карт «Хорошее место 2026»" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Хорошее место 2026</span>
       </a>
       <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-curtain.webp">
         <span class="photo-frame"><img src="img/studio/studio-curtain.webp" alt="Кушетка за светлой перегородкой рядом с чёрной занавеской" width="1200" height="900" decoding="async" loading="lazy"></span>
@@ -608,6 +666,73 @@ footer .wrap{padding-right:0}
         <span class="photo-frame"><img src="img/studio/studio-exit.webp" alt="Дверь кабинета с красным бантом, банкетка и фигурное зеркало" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Дверь кабинета и зеркало</span>
       </a>
+      </div>
+    </div>
+    <div class="studio-gallery-row" data-photo-carousel aria-labelledby="equipment-gallery-title">
+      <div class="studio-gallery-head">
+        <h4 id="equipment-gallery-title">Оборудование</h4>
+        <div class="studio-gallery-controls" aria-label="Листание фотографий">
+          <button type="button" data-photo-scroll="-1" aria-controls="equipment-gallery-track" aria-label="Оборудование — предыдущие фото" disabled>←</button>
+          <button type="button" data-photo-scroll="1" aria-controls="equipment-gallery-track" aria-label="Оборудование — следующие фото">→</button>
+        </div>
+      </div>
+      <div class="studio-more-grid" id="equipment-gallery-track">
+      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/studio-workspace.webp">
+        <span class="photo-frame"><img src="img/studio/studio-workspace.webp" alt="Рабочий столик с флаконами и воскоплавами под тремя панно" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Рабочее место мастера</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/studio-spatulas.webp">
+        <span class="photo-frame"><img src="img/studio/studio-spatulas.webp" alt="Деревянные шпатели в четырёх стаканах на рабочем столике" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Шпатели</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-care-spatulas.webp">
+        <span class="photo-frame"><img src="img/studio/equipment-care-spatulas.webp" alt="Флаконы уходовых средств и стаканы со шпателями" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Средства и шпатели</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-care-detail.webp">
+        <span class="photo-frame"><img src="img/studio/equipment-care-detail.webp" alt="Ряд флаконов для ухода на столике мастера" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Флаконы крупным планом</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-wax-heaters.webp">
+        <span class="photo-frame"><img src="img/studio/equipment-wax-heaters.webp" alt="Три белых воскоплава с чёрными крышками" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Воскоплавы</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-cartridge-heaters.webp">
+        <span class="photo-frame"><img src="img/studio/equipment-cartridge-heaters.webp" alt="Два картриджных воскоплава в общей подставке" width="960" height="1280" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Картриджные воскоплавы</span>
+      </a>
+      </div>
+    </div>
+    <div class="studio-gallery-row" data-photo-carousel aria-labelledby="procedures-gallery-title">
+      <div class="studio-gallery-head">
+        <h4 id="procedures-gallery-title">Процедуры</h4>
+        <div class="studio-gallery-controls" aria-label="Листание фотографий">
+          <button type="button" data-photo-scroll="-1" aria-controls="procedures-gallery-track" aria-label="Процедуры — предыдущие фото" disabled>←</button>
+          <button type="button" data-photo-scroll="1" aria-controls="procedures-gallery-track" aria-label="Процедуры — следующие фото">→</button>
+        </div>
+      </div>
+      <div class="studio-more-grid" id="procedures-gallery-track">
+      <a class="photo-zoom" data-photo-set="procedures" href="img/studio/procedure-full.webp">
+        <span class="photo-frame"><img src="img/studio/procedure-full.webp" alt="Яна работает с голенью, клиентка лежит на кушетке" width="1280" height="853" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Депиляция ног</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="procedures" href="img/studio/procedure-shin.webp">
+        <span class="photo-frame"><img src="img/studio/procedure-shin.webp" alt="Мастер наносит состав на голень клиентки" width="1280" height="853" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Депиляция голени крупным планом</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="procedures" href="img/studio/procedure-underarm.webp">
+        <span class="photo-frame"><img src="img/studio/procedure-underarm.webp" alt="Мастер работает в зоне подмышки" width="1280" height="853" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Депиляция подмышек</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="procedures" href="img/studio/hero-procedure.webp">
+        <span class="photo-frame"><img src="img/studio/hero-procedure.webp" alt="Яна проводит депиляцию ног" width="1440" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Работа мастера</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="procedures" href="img/studio/procedure-wax-detail.webp">
+        <span class="photo-frame"><img src="img/studio/procedure-wax-detail.webp" alt="Состав на голени клиентки и руки мастера крупным планом" width="1280" height="853" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Нанесение состава</span>
+      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -619,46 +744,7 @@ footer .wrap{padding-right:0}
       <div class="jr-ctrl rv d2"><button class="arw jprev" aria-label="Назад">←</button><button class="arw jnext" aria-label="Вперёд">→</button></div>
     </div>
   </div>
-  <div class="strip rv d2"><div class="track2">
-      <article class="tip">
-        <div class="tip-cover has-photo">
-          <img src="img/tips/preparation.webp" alt="Кушетка с белой простынёй в кабинете Tet-a-tet" width="960" height="720" loading="lazy" decoding="async">
-          <div class="tip-heading"><span class="k">До процедуры</span><h3>Как подготовиться</h3></div>
-        </div>
-        <div class="tip-t"><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div>
-      </article>
-      <article class="tip">
-        <div class="tip-cover sand">
-          <div class="tip-heading"><span class="k">В первые сутки</span><h3>Что лучше отложить</h3></div>
-        </div>
-        <div class="tip-t"><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div>
-      </article>
-      <article class="tip">
-        <div class="tip-cover ochre">
-          <div class="tip-heading"><span class="k">После процедуры</span><h3>Как избежать вросших волос</h3></div>
-        </div>
-        <div class="tip-t"><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div>
-      </article>
-      <article class="tip">
-        <div class="tip-cover cream">
-          <div class="tip-heading"><span class="k">Летом</span><h3>Крем от солнца</h3></div>
-        </div>
-        <div class="tip-t"><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div>
-      </article>
-      <article class="tip">
-        <div class="tip-cover">
-          <div class="tip-heading"><span class="k">Электроэпиляция</span><h3>Можно ли делать летом</h3></div>
-        </div>
-        <div class="tip-t"><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div>
-      </article>
-      <article class="tip">
-        <div class="tip-cover has-photo">
-          <img src="img/tips/next-visit.webp" alt="Мастер проводит депиляцию ног в студии Tet-a-tet" width="960" height="640" loading="lazy" decoding="async">
-          <div class="tip-heading"><span class="k">Регулярный уход</span><h3>Когда приходить снова</h3></div>
-        </div>
-        <div class="tip-t"><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div>
-      </article>
-  </div></div>
+  <div class="strip rv d2"><div class="track2"><article class="tip"><img src="img/tips/prep.jpg" alt="" ><div class="tip-t"><div class="k">До процедуры</div><h3>Как подготовиться</h3><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div></article><article class="tip"><img src="img/tips/after.jpg" alt="" ><div class="tip-t"><div class="k">В первые сутки</div><h3>Что лучше отложить</h3><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div></article><article class="tip"><img src="img/tips/ingrown.jpg" alt="" ><div class="tip-t"><div class="k">После процедуры</div><h3>Как избежать вросших волос</h3><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div></article><article class="tip"><img src="img/tips/spf.jpg" alt="" ><div class="tip-t"><div class="k">Летом</div><h3>Крем от солнца</h3><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div></article><article class="tip"><img src="img/tips/summer.jpg" alt="" ><div class="tip-t"><div class="k">Электроэпиляция</div><h3>Можно ли делать летом</h3><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div></article><article class="tip"><img src="img/tips/regular.jpg" alt="" ><div class="tip-t"><div class="k">Регулярный уход</div><h3>Когда приходить снова</h3><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div></article></div></div>
 </section>
 
 <section id="offers" class="offers2">
@@ -728,9 +814,10 @@ footer .wrap{padding-right:0}
       </div>
     </div>
     <div class="visit-photos">
-      <a class="photo-zoom visit-entrance" data-photo-set="visit" href="img/studio/visit-entrance-close.webp">
-  <span class="photo-frame"><img src="img/studio/visit-entrance-close.webp" alt="Открытая стеклянная дверь с табличкой Tet-a-tet и улица справа" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Вход с крыльца</span>
-</a>
+      <a class="photo-zoom visit-entrance" data-photo-set="visit" href="img/studio/visit-entrance.webp">
+        <span class="photo-frame"><img src="img/studio/visit-entrance.webp" alt="Лестница с перилами и стеклянные двери на крыльце" width="1448" height="1086" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Крыльцо и стеклянные двери</span>
+      </a>
     </div>
   </div>
   <div class="wrap studio-gallery visit-route" aria-labelledby="visit-route-title" data-photo-carousel>
@@ -750,6 +837,14 @@ footer .wrap{padding-right:0}
         <span class="photo-frame"><img src="img/studio/visit-glass.webp" alt="Стеклянные двери на площадке справа от вывески «Ателье»" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Стеклянная дверь у ателье</span>
       </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-entrance-close.webp">
+        <span class="photo-frame"><img src="img/studio/visit-entrance-close.webp" alt="Открытая стеклянная дверь с табличкой Tet-a-tet и улица справа" width="1448" height="1086" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Вход с крыльца</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-door-sign.webp">
+        <span class="photo-frame"><img src="img/studio/visit-door-sign.webp" alt="Табличка Tet-a-tet на стеклянной двери у входа" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Табличка на стеклянной двери</span>
+      </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-threshold.webp">
         <span class="photo-frame"><img src="img/studio/visit-threshold.webp" alt="Вид с площадки через открытую стеклянную дверь в тамбур" width="1120" height="840" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Через стеклянные двери</span>
@@ -758,21 +853,29 @@ footer .wrap{padding-right:0}
         <span class="photo-frame"><img src="img/studio/visit-tambour.webp" alt="Тамбур за стеклянными дверями" width="1120" height="840" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Тамбур</span>
       </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-doorbells.webp">
+        <span class="photo-frame"><img src="img/studio/visit-doorbells.webp" alt="Дверь в тамбуре и несколько кнопок звонков рядом с вывесками" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Дверь и звонки в тамбуре</span>
+      </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-bell.webp">
         <span class="photo-frame"><img src="img/studio/visit-bell.webp" alt="Табличка Tet-a-tet и кнопка звонка справа" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Табличка и звонок</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-waiting-clock.webp">
+        <span class="photo-frame"><img src="img/studio/visit-waiting-clock.webp" alt="Чёрные диваны и часы на стене в зале ожидания" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Зал ожидания с часами</span>
       </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-waiting.webp">
         <span class="photo-frame"><img src="img/studio/visit-waiting.webp" alt="Чёрные диваны в зоне ожидания" width="1120" height="840" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Зона ожидания</span>
       </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-passage-clock.webp">
+        <span class="photo-frame"><img src="img/studio/visit-passage-clock.webp" alt="Проём в коридор и часы на стене слева" width="1280" height="960" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Проход в коридор</span>
+      </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-corridor.webp">
         <span class="photo-frame"><img src="img/studio/visit-corridor.webp" alt="Коридор с несколькими дверями и дверью Tet-a-tet слева" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Коридор</span>
-      </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-door.webp">
-        <span class="photo-frame"><img src="img/studio/visit-door.webp" alt="Чёрная дверь Tet-a-tet рядом с зоной ожидания" width="1120" height="840" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Дверь студии</span>
       </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-door-front.webp">
         <span class="photo-frame"><img src="img/studio/visit-door-front.webp" alt="Дверь Tet-a-tet с красным бантом и табличкой, вид спереди" width="1200" height="900" decoding="async" loading="lazy"></span>
@@ -854,7 +957,9 @@ footer .wrap{padding-right:0}
       button.addEventListener('click', function() {
         var card = galleryTrack.firstElementChild;
         var gap = parseFloat(getComputedStyle(galleryTrack).columnGap);
-        galleryTrack.scrollBy({left: (card.getBoundingClientRect().width + gap) * Number(button.dataset.photoScroll)});
+        var step = card.getBoundingClientRect().width + gap;
+        var visibleCards = Math.max(1, Math.floor((galleryTrack.clientWidth + gap + 1) / step));
+        galleryTrack.scrollBy({left: step * visibleCards * Number(button.dataset.photoScroll)});
       });
     });
     galleryTrack.addEventListener('scroll', updateGalleryButtons, {passive:true});
