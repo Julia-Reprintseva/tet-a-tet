@@ -766,7 +766,6 @@ footer .wrap{padding-right:0}
     document.querySelector('.jprev').onclick=function(){st.scrollBy({left:-step()*2,behavior:'smooth'})};
     document.querySelector('.jnext').onclick=function(){st.scrollBy({left:step()*2,behavior:'smooth'})};
 
-    st.addEventListener('wheel',function(e){var dx=e.deltaX||(e.shiftKey?e.deltaY:0);if(Math.abs(dx)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();st.scrollLeft+=dx;}},{passive:false});
     var down=false,sx=0,sl0=0;
     st.addEventListener('mousedown',function(e){down=true;sx=e.pageX;sl0=st.scrollLeft;st.classList.add('drag')});
     addEventListener('mouseup',function(){down=false;st.classList.remove('drag')});
