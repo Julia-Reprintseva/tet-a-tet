@@ -323,11 +323,19 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 
 .tip{flex:0 0 auto;width:clamp(270px,24vw,340px);scroll-snap-align:start;background:rgba(246,241,233,.05);border:1px solid rgba(177,152,112,.25);border-radius:10px;overflow:hidden;transition:transform .6s var(--ease),border-color .5s}
 .tip:hover{transform:translateY(-6px);border-color:var(--gold)}
-.tip img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none;user-select:none}
-.tip-t{padding:24px 24px 28px}
-.tip .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.tip h3{font-size:26px;color:var(--milk);margin:10px 0 10px}
-.tip p{font-size:15px;line-height:1.55;color:var(--cream)}
+.tip-cover{isolation:isolate;position:relative;display:flex;align-items:flex-end;min-height:180px;aspect-ratio:4/3;padding:20px 22px;background:#4e3e32;color:var(--milk);border-bottom:1px solid rgba(177,152,112,.32)}
+.tip-cover img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.tip-cover.has-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 28%,rgba(37,29,24,.52) 65%,rgba(37,29,24,.94) 100%)}
+.tip-cover.sand{background:#d7c8b0;color:#302923}
+.tip-cover.ochre{background:#68523e}
+.tip-cover.cream{background:#e7dbcb;color:#302923}
+.tip-cover:not(.has-photo)::before{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.16;pointer-events:none}
+.tip-heading{width:100%;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end}
+.tip-t{padding:20px 22px 24px}
+.tip .k{font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--cream)}
+.tip-cover.sand .k,.tip-cover.cream .k{color:#594631}
+.tip h3{font-size:clamp(24px,2.1vw,31px);line-height:1.13;color:inherit;margin:8px 0 0;text-wrap:balance}
+.tip-t p{font-size:15px;line-height:1.55;color:var(--cream)}
 
 /* VISIT */
 .visit-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start}
@@ -611,7 +619,46 @@ footer .wrap{padding-right:0}
       <div class="jr-ctrl rv d2"><button class="arw jprev" aria-label="Назад">←</button><button class="arw jnext" aria-label="Вперёд">→</button></div>
     </div>
   </div>
-  <div class="strip rv d2"><div class="track2"><article class="tip"><img src="img/tips/prep.jpg" alt="" ><div class="tip-t"><div class="k">До процедуры</div><h3>Как подготовиться</h3><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div></article><article class="tip"><img src="img/tips/after.jpg" alt="" ><div class="tip-t"><div class="k">В первые сутки</div><h3>Что лучше отложить</h3><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div></article><article class="tip"><img src="img/tips/ingrown.jpg" alt="" ><div class="tip-t"><div class="k">После процедуры</div><h3>Как избежать вросших волос</h3><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div></article><article class="tip"><img src="img/tips/spf.jpg" alt="" ><div class="tip-t"><div class="k">Летом</div><h3>Крем от солнца</h3><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div></article><article class="tip"><img src="img/tips/summer.jpg" alt="" ><div class="tip-t"><div class="k">Электроэпиляция</div><h3>Можно ли делать летом</h3><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div></article><article class="tip"><img src="img/tips/regular.jpg" alt="" ><div class="tip-t"><div class="k">Регулярный уход</div><h3>Когда приходить снова</h3><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div></article></div></div>
+  <div class="strip rv d2"><div class="track2">
+      <article class="tip">
+        <div class="tip-cover has-photo">
+          <img src="img/tips/preparation.webp" alt="Кушетка с белой простынёй в кабинете Tet-a-tet" width="960" height="720" loading="lazy" decoding="async">
+          <div class="tip-heading"><span class="k">До процедуры</span><h3>Как подготовиться</h3></div>
+        </div>
+        <div class="tip-t"><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div>
+      </article>
+      <article class="tip">
+        <div class="tip-cover sand">
+          <div class="tip-heading"><span class="k">В первые сутки</span><h3>Что лучше отложить</h3></div>
+        </div>
+        <div class="tip-t"><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div>
+      </article>
+      <article class="tip">
+        <div class="tip-cover ochre">
+          <div class="tip-heading"><span class="k">После процедуры</span><h3>Как избежать вросших волос</h3></div>
+        </div>
+        <div class="tip-t"><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div>
+      </article>
+      <article class="tip">
+        <div class="tip-cover cream">
+          <div class="tip-heading"><span class="k">Летом</span><h3>Крем от солнца</h3></div>
+        </div>
+        <div class="tip-t"><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div>
+      </article>
+      <article class="tip">
+        <div class="tip-cover">
+          <div class="tip-heading"><span class="k">Электроэпиляция</span><h3>Можно ли делать летом</h3></div>
+        </div>
+        <div class="tip-t"><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div>
+      </article>
+      <article class="tip">
+        <div class="tip-cover has-photo">
+          <img src="img/tips/next-visit.webp" alt="Мастер проводит депиляцию ног в студии Tet-a-tet" width="960" height="640" loading="lazy" decoding="async">
+          <div class="tip-heading"><span class="k">Регулярный уход</span><h3>Когда приходить снова</h3></div>
+        </div>
+        <div class="tip-t"><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div>
+      </article>
+  </div></div>
 </section>
 
 <section id="offers" class="offers2">
@@ -681,8 +728,8 @@ footer .wrap{padding-right:0}
       </div>
     </div>
     <div class="visit-photos">
-      <a class="photo-zoom visit-entrance" data-photo-set="visit" href="img/studio/visit-entrance.webp">
-  <span class="photo-frame"><img src="img/studio/visit-entrance.webp" alt="Лестница с перилами и стеклянные двери на крыльце" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Крыльцо и стеклянные двери</span>
+      <a class="photo-zoom visit-entrance" data-photo-set="visit" href="img/studio/visit-entrance-close.webp">
+  <span class="photo-frame"><img src="img/studio/visit-entrance-close.webp" alt="Открытая стеклянная дверь с табличкой Tet-a-tet и улица справа" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Вход с крыльца</span>
 </a>
     </div>
   </div>
@@ -695,9 +742,17 @@ footer .wrap{padding-right:0}
       </div>
     </div>
     <div class="studio-more-grid visit-route-grid" id="visit-route-track">
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-street.webp">
+        <span class="photo-frame"><img src="img/studio/visit-street.webp" alt="Тротуар вдоль дома и лестница ко входу слева" width="1120" height="840" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Подход с улицы</span>
+      </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-glass.webp">
         <span class="photo-frame"><img src="img/studio/visit-glass.webp" alt="Стеклянные двери на площадке справа от вывески «Ателье»" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Стеклянная дверь у ателье</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-threshold.webp">
+        <span class="photo-frame"><img src="img/studio/visit-threshold.webp" alt="Вид с площадки через открытую стеклянную дверь в тамбур" width="1120" height="840" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Через стеклянные двери</span>
       </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-tambour.webp">
         <span class="photo-frame"><img src="img/studio/visit-tambour.webp" alt="Тамбур за стеклянными дверями" width="1120" height="840" decoding="async" loading="lazy"></span>
