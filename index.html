@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tet-a-tet — студия депиляции и электроэпиляции">
 <meta property="og:description" content="Шугаринг, воск и электроэпиляция на Мичуринском проспекте. Ежедневно 10:00–22:00.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:image" content="img/studio/hero-preview.jpg">
 <meta property="og:locale" content="ru_RU">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Tet-a-tet","description":"Студия депиляции и электроэпиляции","telephone":"+7 985 664-48-28","address":{"@type":"PostalAddress","streetAddress":"Мичуринский проспект, 9, корп. 4","addressLocality":"Москва","addressCountry":"RU"},"openingHours":"Mo-Su 10:00-22:00","priceRange":"500–5000 ₽","url":"https://yandex.ru/maps/org/tet_a_tet/173699401583/","geo":{"@type":"GeoCoordinates","latitude":55.700679,"longitude":37.508265}}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -71,8 +71,8 @@ header.solid{background:rgba(246,241,233,.9);backdrop-filter:blur(14px);-webkit-
 .hero-pics{position:relative;margin:0 0 20px 24px}
 .hero-pics::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold);border-radius:6px;pointer-events:none}
 .hero-pics .main{position:relative}
-.hero-pics .main{border-radius:6px;overflow:hidden;aspect-ratio:4/3}
-.hero-pics .main img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s var(--ease)}
+.hero-pics .main{border-radius:6px;overflow:hidden;aspect-ratio:6/5}
+.hero-pics .main img{width:100%;height:100%;object-fit:cover;object-position:right center;transform:scale(1.08);transition:transform 2.4s var(--ease)}
 .loaded .hero-pics .main img{transform:scale(1)}
 .hero-pics .inset{position:relative;width:44%;margin:-11% 0 0 -9%;border-radius:6px;overflow:hidden;border:8px solid var(--milk);aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(48,41,35,.5)}
 .hero-pics .inset img{width:100%;height:100%;object-fit:cover}
@@ -243,10 +243,27 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 .route-link{display:inline-block;margin-top:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold);padding-bottom:2px}
 
 
-.st-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.st-g img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-.st-g .g1{grid-column:1/3;aspect-ratio:3/2;object-position:65% 70%}
-.st-g .g2,.st-g .g3{aspect-ratio:1}
+.st-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.st-g .g1{grid-column:1/-1}
+.photo-zoom{display:block;min-width:0}
+.photo-frame{display:block;position:relative;border-radius:6px;overflow:hidden;background:var(--beige);aspect-ratio:4/3}
+.photo-frame img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.photo-frame::after{content:"↗";position:absolute;right:10px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--milk);color:var(--cof);font-size:16px}
+.photo-zoom:hover img{transform:scale(1.035)}
+.photo-zoom:focus-visible,.photo-viewer button:focus-visible{outline:2px solid var(--gold-d);outline-offset:4px}
+.photo-caption{display:block;font-family:var(--sans);margin-top:7px;color:var(--ink2);font-size:13px;line-height:1.35}
+.studio-gallery{margin-top:38px;padding-top:23px;border-top:1px solid var(--line)}
+.studio-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.studio-gallery h3{font-size:clamp(24px,3vw,36px);line-height:1.15}
+.studio-gallery-controls{display:flex;gap:8px;flex-shrink:0}
+.studio-gallery-controls button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--cof);font:inherit;cursor:pointer}
+.studio-gallery-controls button:hover:not(:disabled){background:var(--cof);color:var(--milk)}
+.studio-gallery-controls button:disabled{opacity:.38;cursor:default}
+.studio-gallery-controls button:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
+.studio-more-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 0 8px}
+.studio-more-grid .photo-zoom{scroll-snap-align:start;scroll-snap-stop:always}
+.studio-more-grid .photo-zoom:focus-visible{outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.studio-more-grid{scroll-behavior:auto}}
 .tools{margin-top:110px}
 .tools-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;border-bottom:1px solid rgba(48,41,35,.16);padding-bottom:22px}
 .tools-head h3{font-size:clamp(28px,3vw,42px)}
@@ -356,6 +373,29 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 .c-wrap::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold);border-radius:6px;pointer-events:none}
 .c-photo{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3.4}
 .c-photo img{width:100%;height:100%;object-fit:cover}
+.visit-photos{align-self:center}
+.visit-entrance .photo-frame{aspect-ratio:4/3}
+.visit-route{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:48px;padding-top:24px}
+.visit-route h3{font-size:clamp(25px,3vw,36px);margin-bottom:20px}
+.visit-route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.photo-viewer{width:min(1080px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;border:0;border-radius:8px;background:var(--milk);color:var(--cof);padding:12px}
+.photo-viewer::backdrop{background:rgba(27,22,18,.84)}
+body:has(.photo-viewer[open]){overflow:hidden}
+.photo-viewer figure{margin:0}
+.photo-viewer img{width:100%;height:min(70dvh,720px);object-fit:contain;background:var(--cof);border-radius:5px}
+.photo-viewer figcaption{padding:10px 4px;font-size:14px}
+.photo-viewer-controls{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.photo-viewer-controls button{font:inherit;font-size:13px;padding:7px 12px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:24px;cursor:pointer}
+@media (max-width:680px){
+  .studio-gallery{margin-top:28px}
+  .studio-more-grid{grid-auto-columns:79%;gap:12px}
+  .studio-gallery-controls button{width:36px;height:36px}
+  .visit-route-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (max-width:360px){
+  .photo-caption{font-size:12px}
+  .photo-viewer-controls button{padding:6px 8px}
+}
 .ghostlogo{position:absolute;right:-8vw;top:-6vw;width:44vw;color:rgba(48,41,35,.045);z-index:1;pointer-events:none}
 
 footer{background:var(--cof);color:var(--cream);padding:60px 0 44px;font-size:14px}
@@ -466,7 +506,7 @@ footer .wrap{padding-right:0}
       </div>
     </div>
     <div class="hero-pics rv d2">
-      <div class="main"><img src="img/hero.jpg" alt="Мастер Яна на процедуре" style="object-position:58% 50%"></div>
+      <div class="main"><img src="img/studio/hero-procedure.webp" alt="Яна Грудина проводит депиляцию голени в студии Tet-a-tet" width="1440" height="960" decoding="async" fetchpriority="high" srcset="img/studio/hero-procedure-small.webp 760w, img/studio/hero-procedure.webp 1440w" sizes="(max-width: 980px) 90vw, 45vw"></div>
       <div class="seal" aria-hidden="true">
         <svg class="ring" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
           <text font-family="Montserrat" font-size="12.5" letter-spacing="4.2" fill="#B19870"><textPath href="#c">ДЕПИЛЯЦИЯ · ЭЛЕКТРОЭПИЛЯЦИЯ · TET-A-TET · </textPath></text></svg>
@@ -514,11 +554,17 @@ footer .wrap{padding-right:0}
 
 <section id="studio" class="studio">
   <div class="wrap st-grid">
-    <div class="st-g rv">
-        <img class="g1" src="img/room.jpg" alt="Кабинет студии Tet-a-tet">
-        <img class="g2" src="img/towels.jpg" alt="Свежие полотенца">
-        <img class="g3" src="img/shelves.jpg" alt="Полки с уходовой косметикой">
-      </div>
+    <div class="st-g" aria-label="Фотографии студии">
+      <a class="photo-zoom g1" data-photo-set="studio" href="img/studio/studio-mirror.webp">
+  <span class="photo-frame"><img src="img/studio/studio-mirror.webp" alt="Кушетка в кабинете и её отражение в фигурном зеркале" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Кабинет</span>
+</a>
+      <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-sofa.webp">
+  <span class="photo-frame"><img src="img/studio/studio-sofa.webp" alt="Диван, столик с сухоцветами и картина" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Место для отдыха</span>
+</a>
+      <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-supplies.webp">
+  <span class="photo-frame"><img src="img/studio/studio-supplies.webp" alt="Корзинка с простынями и расходными материалами в упаковках" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Расходные материалы</span>
+</a>
+    </div>
     <div class="st-text">
       <div class="kicker rv">Студия</div>
       <h2 class="rv d1">Светлый кабинет<br><em>на первом этаже</em></h2>
@@ -528,6 +574,31 @@ footer .wrap{padding-right:0}
         <li class="rv d1"><b>Одноразовое</b>Шпатели, перчатки и простыни открываются при вас.</li>
         <li class="rv d2"><b>Уход после</b>Подскажем, чем ухаживать за кожей дома и когда приходить снова.</li>
       </ol>
+    </div>
+  </div>
+  <div class="wrap studio-gallery" aria-labelledby="studio-gallery-title" data-studio-gallery>
+    <div class="studio-gallery-head">
+      <h3 id="studio-gallery-title">Фотографии студии</h3>
+      <div class="studio-gallery-controls" aria-label="Листание фотографий">
+        <button type="button" data-studio-step="-1" aria-controls="studio-gallery-track" aria-label="Предыдущие фото" disabled>←</button>
+        <button type="button" data-studio-step="1" aria-controls="studio-gallery-track" aria-label="Следующие фото">→</button>
+      </div>
+    </div>
+    <div class="studio-more-grid" id="studio-gallery-track">
+      <a class="photo-zoom " data-photo-set="studio" href="img/studio/studio-bed.webp">
+  <span class="photo-frame"><img src="img/studio/studio-bed.webp" alt="Кушетка и рабочий столик, вид из проёма" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Кушетка</span>
+</a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-curtain.webp">
+        <span class="photo-frame"><img src="img/studio/studio-curtain.webp" alt="Кушетка за светлой перегородкой рядом с чёрной занавеской" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Кабинет со стороны занавески</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-workspace.webp">
+  <span class="photo-frame"><img src="img/studio/studio-workspace.webp" alt="Рабочий столик с флаконами и воскоплавами под тремя панно" width="1200" height="900" decoding="async" loading="lazy"></span><span class="photo-caption">Рабочее место мастера</span>
+</a>
+      <a class="photo-zoom" data-photo-set="studio" href="img/studio/studio-spatulas.webp">
+        <span class="photo-frame"><img src="img/studio/studio-spatulas.webp" alt="Деревянные шпатели в четырёх стаканах на рабочем столике" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Шпатели</span>
+      </a>
     </div>
   </div>
 </section>
@@ -559,7 +630,7 @@ footer .wrap{padding-right:0}
 
 <section id="master" class="master">
   <div class="wrap master-grid">
-    <div class="m-photo rv"><img src="img/yana.jpg" alt="Яна Грудина, мастер Tet-a-tet"></div>
+    <div class="m-photo rv"><img src="img/studio/yana-portrait.webp" alt="Яна Грудина, мастер Tet-a-tet"></div>
     <div>
       <div class="kicker rv">Мастер</div>
       <h2 class="rv d1">Яна Грудина —<br><em>мастер и основатель</em></h2>
@@ -608,10 +679,59 @@ footer .wrap{padding-right:0}
         <a class="btn ghost" href="https://dikidi.ru/1722482" target="_blank" rel="noopener">Онлайн-запись</a>
       </div>
     </div>
-    <div class="c-wrap rv d2"><div class="c-photo"><img src="img/facade.jpg" alt="Вход в студию с крыльца"></div></div>
+    <div class="visit-photos">
+      <a class="photo-zoom visit-entrance" data-photo-set="visit" href="img/studio/visit-entrance.webp">
+  <span class="photo-frame"><img src="img/studio/visit-entrance.webp" alt="Лестница с перилами и стеклянные двери на крыльце" width="1448" height="1086" decoding="async" loading="lazy"></span><span class="photo-caption">Крыльцо и стеклянные двери</span>
+</a>
+    </div>
+  </div>
+  <div class="wrap visit-route" aria-labelledby="visit-route-title">
+    <h3 id="visit-route-title">Как найти студию</h3>
+    <div class="visit-route-grid">
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-glass.webp">
+        <span class="photo-frame"><img src="img/studio/visit-glass.webp" alt="Стеклянные двери на площадке справа от вывески «Ателье»" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Стеклянная дверь у ателье</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-tambour.webp">
+        <span class="photo-frame"><img src="img/studio/visit-tambour.webp" alt="Тамбур за стеклянными дверями" width="1120" height="840" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Тамбур</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-bell.webp">
+        <span class="photo-frame"><img src="img/studio/visit-bell.webp" alt="Табличка Tet-a-tet и кнопка звонка справа" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Табличка и звонок</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-waiting.webp">
+        <span class="photo-frame"><img src="img/studio/visit-waiting.webp" alt="Чёрные диваны в зоне ожидания" width="1120" height="840" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Зона ожидания</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-corridor.webp">
+        <span class="photo-frame"><img src="img/studio/visit-corridor.webp" alt="Коридор с несколькими дверями и дверью Tet-a-tet слева" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Коридор</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-door.webp">
+        <span class="photo-frame"><img src="img/studio/visit-door.webp" alt="Чёрная дверь Tet-a-tet рядом с зоной ожидания" width="1120" height="840" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Дверь студии</span>
+      </a>
+      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-door-front.webp">
+        <span class="photo-frame"><img src="img/studio/visit-door-front.webp" alt="Дверь Tet-a-tet с красным бантом и табличкой, вид спереди" width="1200" height="900" decoding="async" loading="lazy"></span>
+        <span class="photo-caption">Дверь Tet-a-tet</span>
+      </a>
+    </div>
   </div>
 </section>
 </main>
+
+<dialog class="photo-viewer" aria-label="Просмотр фотографий">
+  <div class="photo-viewer-controls">
+    <button type="button" data-photo-step="-1">← Назад</button>
+    <button type="button" data-photo-close autofocus>Закрыть</button>
+    <button type="button" data-photo-step="1">Дальше →</button>
+  </div>
+  <figure>
+    <img alt="">
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+</dialog>
 
 <button class="totop" id="totop" aria-label="Наверх"><svg class="pr" viewBox="0 0 66 66"><circle cx="33" cy="33" r="32"/></svg><span class="ar">↑</span></button>
 <div class="mbar" id="mbar"><a class="btn" href="https://t.me/tetatet4828" target="_blank" rel="noopener">Записаться</a><a class="btn ghost" href="tel:+79856644828">Позвонить</a></div>
@@ -662,6 +782,69 @@ footer .wrap{padding-right:0}
   tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
   document.querySelector('.burger').onclick=function(){document.body.classList.toggle('menu')};
   [].forEach.call(document.querySelectorAll('.mmenu a'),function(a){a.addEventListener('click',function(){document.body.classList.remove('menu')})});
+  var studioGallery = document.querySelector('[data-studio-gallery]');
+  if (studioGallery) {
+    var galleryTrack = studioGallery.querySelector('.studio-more-grid');
+    var galleryButtons = Array.from(studioGallery.querySelectorAll('[data-studio-step]'));
+    function updateGalleryButtons() {
+      galleryButtons[0].disabled = galleryTrack.scrollLeft < 2;
+      galleryButtons[1].disabled = galleryTrack.scrollLeft + galleryTrack.clientWidth >= galleryTrack.scrollWidth - 2;
+    }
+    galleryButtons.forEach(function(button) {
+      button.addEventListener('click', function() {
+        var card = galleryTrack.firstElementChild;
+        var gap = parseFloat(getComputedStyle(galleryTrack).columnGap);
+        galleryTrack.scrollBy({left: (card.getBoundingClientRect().width + gap) * Number(button.dataset.studioStep)});
+      });
+    });
+    galleryTrack.addEventListener('scroll', updateGalleryButtons, {passive:true});
+    addEventListener('resize', updateGalleryButtons);
+    updateGalleryButtons();
+  }
+
+  var viewer = document.querySelector('.photo-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    var photoLinks = Array.from(document.querySelectorAll('[data-photo-set]'));
+    var previewImage = viewer.querySelector('img');
+    var previewCaption = viewer.querySelector('figcaption');
+    var photoSet = [];
+    var photoIndex = 0;
+    function showPhoto(index) {
+      photoIndex = (index + photoSet.length) % photoSet.length;
+      var link = photoSet[photoIndex];
+      previewImage.alt = link.querySelector('img').alt;
+      previewImage.src = link.href;
+      previewCaption.textContent = link.querySelector('.photo-caption').textContent +
+        ' · ' + (photoIndex + 1) + ' из ' + photoSet.length;
+    }
+    photoLinks.forEach(function(link) {
+      link.addEventListener('click', function(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photoSet = photoLinks.filter(function(item) {
+          return item.dataset.photoSet === link.dataset.photoSet;
+        });
+        showPhoto(photoSet.indexOf(link));
+        viewer.showModal();
+      });
+    });
+    viewer.querySelectorAll('[data-photo-step]').forEach(function(button) {
+      button.addEventListener('click', function() {
+        showPhoto(photoIndex + Number(button.dataset.photoStep));
+      });
+    });
+    viewer.querySelector('[data-photo-close]').addEventListener('click', function() { viewer.close(); });
+    viewer.addEventListener('click', function(event) {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+  }
+
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
