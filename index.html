@@ -251,6 +251,8 @@ body.menu .totop,body.menu .mbar{opacity:0;pointer-events:none}
 .photo-zoom{display:block;min-width:0}
 .photo-frame{display:block;position:relative;border-radius:6px;overflow:hidden;background:var(--beige);aspect-ratio:4/3}
 .photo-frame img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.photo-frame.show-full-photo{background:#e9e0d5}
+.photo-zoom .photo-frame.show-full-photo img{object-fit:contain;transform:none}
 .photo-frame::after{content:"↗";position:absolute;right:10px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--milk);color:var(--cof);font-size:16px}
 .photo-zoom:hover img{transform:scale(1.035)}
 .photo-zoom:focus-visible,.photo-viewer button:focus-visible{outline:2px solid var(--gold-d);outline-offset:4px}
@@ -669,13 +671,9 @@ footer .wrap{padding-right:0}
         <span class="photo-frame"><img src="img/studio/studio-spatulas.webp" alt="Деревянные шпатели в четырёх стаканах на рабочем столике" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Шпатели</span>
       </a>
-      <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-care-spatulas.webp">
-        <span class="photo-frame"><img src="img/studio/equipment-care-spatulas.webp" alt="Флаконы уходовых средств и стаканы со шпателями" width="1280" height="960" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Средства и шпатели</span>
-      </a>
       <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-care-detail.webp">
         <span class="photo-frame"><img src="img/studio/equipment-care-detail.webp" alt="Ряд флаконов для ухода на столике мастера" width="1280" height="960" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Флаконы крупным планом</span>
+        <span class="photo-caption">Средства крупным планом</span>
       </a>
       <a class="photo-zoom" data-photo-set="equipment" href="img/studio/equipment-wax-heaters.webp">
         <span class="photo-frame"><img src="img/studio/equipment-wax-heaters.webp" alt="Три белых воскоплава с чёрными крышками" width="1280" height="960" decoding="async" loading="lazy"></span>
@@ -690,7 +688,7 @@ footer .wrap{padding-right:0}
         <span class="photo-caption">Депиляция голени крупным планом</span>
       </a>
       <a class="photo-zoom" data-photo-set="procedures" href="img/studio/procedure-full.webp">
-        <span class="photo-frame"><img src="img/studio/procedure-full.webp" alt="Яна работает с голенью, клиентка лежит на кушетке" width="1280" height="853" decoding="async" loading="lazy"></span>
+        <span class="photo-frame show-full-photo"><img src="img/studio/procedure-full.webp" alt="Яна работает с голенью, клиентка лежит на кушетке" width="1280" height="853" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Депиляция ног</span>
       </a>
     </div>
@@ -704,7 +702,7 @@ footer .wrap{padding-right:0}
       <div class="jr-ctrl rv d2"><button class="arw jprev" aria-label="Назад">←</button><button class="arw jnext" aria-label="Вперёд">→</button></div>
     </div>
   </div>
-  <div class="strip rv d2"><div class="track2"><article class="tip"><img src="img/tips/prep.jpg" alt="" ><div class="tip-t"><div class="k">До процедуры</div><h3>Как подготовиться</h3><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div></article><article class="tip"><img src="img/tips/after-gym.webp" alt="" ><div class="tip-t"><div class="k">В первые сутки</div><h3>Что лучше отложить</h3><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div></article><article class="tip"><img src="img/tips/ingrown.jpg" alt="" ><div class="tip-t"><div class="k">После процедуры</div><h3>Как избежать вросших волос</h3><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div></article><article class="tip"><img src="img/tips/spf.jpg" alt="" ><div class="tip-t"><div class="k">Летом</div><h3>Крем от солнца</h3><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div></article><article class="tip"><img src="img/tips/summer.jpg" alt="" ><div class="tip-t"><div class="k">Электроэпиляция</div><h3>Можно ли делать летом</h3><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div></article><article class="tip"><img src="img/tips/regular-calendar.webp" alt="" ><div class="tip-t"><div class="k">Регулярный уход</div><h3>Когда приходить снова</h3><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div></article></div></div>
+  <div class="strip rv d2"><div class="track2"><article class="tip"><img src="img/tips/prep.jpg" alt="" ><div class="tip-t"><div class="k">До процедуры</div><h3>Как подготовиться</h3><p>Не брейте зону перед визитом: воску и пасте нужно за что-то ухватиться. Перед электроэпиляцией волоски должны отрасти на 2–3 мм.</p></div></article><article class="tip"><img src="img/tips/after.jpg" alt="" ><div class="tip-t"><div class="k">В первые сутки</div><h3>Что лучше отложить</h3><p>Баню, сауну, бассейн и спортзал: распаренная и вспотевшая кожа раздражается сильнее. Чем ухаживать дальше, подскажет мастер.</p></div></article><article class="tip"><img src="img/tips/ingrown.jpg" alt="" ><div class="tip-t"><div class="k">После процедуры</div><h3>Как избежать вросших волос</h3><p>Вросший волос не может выйти наружу и растёт под кожей. Чтобы этого не было, через 2–3 дня начните раз в неделю пользоваться мягким скрабом, а увлажняющим кремом — каждый день.</p></div></article><article class="tip"><img src="img/tips/spf.jpg" alt="" ><div class="tip-t"><div class="k">Летом</div><h3>Крем от солнца</h3><p>После депиляции кожа чувствительнее к солнцу. Если зона открыта, наносите крем с SPF — так меньше риск пигментных пятен.</p></div></article><article class="tip"><img src="img/tips/summer.jpg" alt="" ><div class="tip-t"><div class="k">Электроэпиляция</div><h3>Можно ли делать летом</h3><p>Да. Главное — после процедуры не загорать и закрывать обработанную зону от солнца. Подробности обсудим на консультации.</p></div></article><article class="tip"><img src="img/tips/regular.jpg" alt="" ><div class="tip-t"><div class="k">Регулярный уход</div><h3>Когда приходить снова</h3><p>Это зависит от зоны и от того, как быстро растут ваши волосы. Мастер подскажет, когда записаться, чтобы не бриться между визитами.</p></div></article></div></div>
 </section>
 
 <section id="offers" class="offers2">
@@ -797,41 +795,13 @@ footer .wrap{padding-right:0}
         <span class="photo-frame"><img src="img/studio/visit-glass.webp" alt="Стеклянные двери на площадке справа от вывески «Ателье»" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Стеклянная дверь у ателье</span>
       </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-entrance-close.webp">
-        <span class="photo-frame"><img src="img/studio/visit-entrance-close.webp" alt="Открытая стеклянная дверь с табличкой Tet-a-tet и улица справа" width="1448" height="1086" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Вход с крыльца</span>
-      </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-door-sign.webp">
-        <span class="photo-frame"><img src="img/studio/visit-door-sign.webp" alt="Табличка Tet-a-tet на стеклянной двери у входа" width="1280" height="960" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Табличка на стеклянной двери</span>
-      </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-threshold.webp">
-        <span class="photo-frame"><img src="img/studio/visit-threshold.webp" alt="Вид с площадки через открытую стеклянную дверь в тамбур" width="1120" height="840" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Через стеклянные двери</span>
-      </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-tambour.webp">
-        <span class="photo-frame"><img src="img/studio/visit-tambour.webp" alt="Тамбур за стеклянными дверями" width="1120" height="840" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Тамбур</span>
-      </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-doorbells.webp">
-        <span class="photo-frame"><img src="img/studio/visit-doorbells.webp" alt="Дверь в тамбуре и несколько кнопок звонков рядом с вывесками" width="1280" height="960" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Дверь и звонки в тамбуре</span>
-      </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-bell.webp">
         <span class="photo-frame"><img src="img/studio/visit-bell.webp" alt="Табличка Tet-a-tet и кнопка звонка справа" width="1200" height="900" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Табличка и звонок</span>
       </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-waiting-clock.webp">
-        <span class="photo-frame"><img src="img/studio/visit-waiting-clock.webp" alt="Чёрные диваны и часы на стене в зале ожидания" width="1280" height="960" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Зал ожидания с часами</span>
-      </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-waiting.webp">
         <span class="photo-frame"><img src="img/studio/visit-waiting.webp" alt="Чёрные диваны в зоне ожидания" width="1120" height="840" decoding="async" loading="lazy"></span>
         <span class="photo-caption">Зона ожидания</span>
-      </a>
-      <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-passage-clock.webp">
-        <span class="photo-frame"><img src="img/studio/visit-passage-clock.webp" alt="Проём в коридор и часы на стене слева" width="1280" height="960" decoding="async" loading="lazy"></span>
-        <span class="photo-caption">Проход в коридор</span>
       </a>
       <a class="photo-zoom" data-photo-set="visit" href="img/studio/visit-corridor.webp">
         <span class="photo-frame"><img src="img/studio/visit-corridor.webp" alt="Коридор с несколькими дверями и дверью Tet-a-tet слева" width="1200" height="900" decoding="async" loading="lazy"></span>
